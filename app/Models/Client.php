@@ -12,6 +12,8 @@ class Client extends Model
 {
     use Listable;
 
+    protected static string $uploadAttribute = 'logo';
+
     protected function casts(): array
     {
         return ['is_active' => 'boolean'];

@@ -12,6 +12,8 @@ class TalentPhoto extends Model
 {
     use Listable;
 
+    protected static string $uploadAttribute = 'image';
+
     protected function casts(): array
     {
         return [
