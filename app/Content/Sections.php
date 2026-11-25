@@ -280,6 +280,27 @@ final class Sections
         ];
     }
 
+    /**
+     * The first number each shown section takes. Hidden sections take none,
+     * so the page never skips from 03 to 05.
+     *
+     * @param  array<string, bool>  $visible
+     * @return array<string, int>
+     */
+    public static function numbers(array $visible): array
+    {
+        $out = [];
+        $next = 1;
+        foreach (self::all() as $key => $section) {
+            if ($section['numbers'] > 0 && ($visible[$key] ?? true)) {
+                $out[$key] = $next;
+                $next += $section['numbers'];
+            }
+        }
+
+        return $out;
+    }
+
     /** @return array<string, mixed>|null */
     public static function get(string $key): ?array
     {

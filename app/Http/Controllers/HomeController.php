@@ -21,16 +21,7 @@ class HomeController extends Controller
         $c = array_map(fn ($s) => $s['content'], $sections);
         $show = array_map(fn ($s) => $s['visible'], $sections);
 
-        // Section numbers count only the sections that are shown, so hiding
-        // one never leaves a gap in 01, 02, 03…
-        $num = [];
-        $next = 1;
-        foreach (Sections::all() as $key => $section) {
-            if ($section['numbers'] > 0 && $show[$key]) {
-                $num[$key] = $next;
-                $next += $section['numbers'];
-            }
-        }
+        $num = Sections::numbers($show);
 
         $h = $c['header'];
         $nav = array_filter([

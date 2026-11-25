@@ -1,5 +1,6 @@
 <?php
 
+use App\Admin\ApiError;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -19,4 +20,6 @@ return Application::configure(basePath: dirname(__DIR__))
         $exceptions->shouldRenderJsonWhen(
             fn (Request $request) => $request->is('api/*') || $request->expectsJson(),
         );
+        // The admin reads one error shape; reporting still happens as usual.
+        $exceptions->render(fn (Throwable $e, Request $request) => $request->is('api/admin/*') ? ApiError::from($e) : null);
     })->create();
