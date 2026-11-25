@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AdminAppController;
 use App\Http\Controllers\EnquiryController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\SeoController;
@@ -15,3 +16,5 @@ Route::post('/enquiries', [EnquiryController::class, 'store'])
 
 Route::get('/enquiry-signatures/{enquiry}', [EnquiryController::class, 'signature'])
     ->name('enquiries.signature');
+
+Route::get('/admin/{path?}', AdminAppController::class)->where('path', '.*')->name('admin');

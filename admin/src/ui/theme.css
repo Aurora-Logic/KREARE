@@ -1,0 +1,362 @@
+/*
+ * The admin panel's design system: the tokens, the base layer and the few
+ * global rules every screen shares. An app imports Tailwind and the fonts,
+ * then this file, then its own additions.
+ */
+@source "./";
+
+@custom-variant dark (&:is(.dark *));
+@custom-variant reduced-motion (@media (prefers-reduced-motion: reduce));
+
+/*
+ * The palette, and the four numbers a brand changes.
+ *
+ *   --accent-h / --accent-c   the one accent: its hue and chroma. Lightness
+ *                             is never the brand's to set: every step below
+ *                             is measured for 4.5:1 in both themes.
+ *   --stone-h                 the neutrals' hue (a whisper of it, never cream).
+ *   --ink-h                   the text's and the dark theme's hue.
+ *   --radius                  the one corner, used by every surface. 0 is a
+ *                             square panel; 0.375rem a soft one. Never mixed.
+ *
+ * Colour is reserved for what needs attention. A healthy record is drawn in
+ * stone, not green: on a board of forty, green everywhere would make the
+ * three amber ones harder to find. Status colours are amber (attention), red
+ * (failing) and blue (information); the accent marks what is ours to act on.
+ */
+:root {
+  --accent-h: 182;
+  --accent-c: 0.085;
+  --stone-h: 95;
+  --ink-h: 255;
+  --radius: 0.375rem;
+
+  --background: oklch(0.982 0.002 var(--stone-h));
+  --foreground: oklch(0.24 0.014 var(--ink-h));
+  --card: oklch(1 0 0);
+  --card-foreground: var(--foreground);
+  --popover: oklch(1 0 0);
+  --popover-foreground: var(--foreground);
+  --primary: oklch(0.5 var(--accent-c) var(--accent-h));
+  --primary-foreground: oklch(0.99 0.004 var(--accent-h));
+  /* The accent as text: a step darker than the fill so 12px labels clear
+     4.5:1 on the stone canvas as well as on white. */
+  --primary-text: oklch(0.46 var(--accent-c) var(--accent-h));
+  --primary-tint: oklch(0.95 0.025 var(--accent-h));
+  --secondary: oklch(0.955 0.003 var(--stone-h));
+  --secondary-foreground: var(--foreground);
+  --muted: oklch(0.955 0.003 var(--stone-h));
+  /* 0.5, not shadcn's 0.553: small grey text keeps 4.5:1 on the stone
+     canvas, the sidebar and the muted surfaces, not only on white. */
+  --muted-foreground: oklch(0.5 0.012 var(--ink-h));
+  --accent: oklch(0.95 0.004 var(--stone-h));
+  --accent-foreground: var(--foreground);
+  --border: oklch(0.905 0.004 var(--stone-h));
+  --input: oklch(0.88 0.005 var(--stone-h));
+  --ring: oklch(0.5 var(--accent-c) var(--accent-h));
+  --focus-ring: oklch(0.5 var(--accent-c) var(--accent-h));
+
+  --destructive: oklch(0.52 0.19 27);
+  --destructive-solid: oklch(0.55 0.2 27);
+  --warning: oklch(0.53 0.13 70);
+  --info: oklch(0.5 0.14 255);
+  --success: oklch(0.47 0.09 182);
+  --surface-red: oklch(0.955 0.02 25);
+  --surface-yellow: oklch(0.96 0.035 85);
+  --surface-blue: oklch(0.955 0.018 250);
+  --surface-green: oklch(0.955 0.02 182);
+  /* Every bar and meter that is "fine". Darker than the border so it
+     reads as a mark, not a line. */
+  --column: oklch(0.8 0.008 var(--stone-h));
+  --column-strong: oklch(0.62 0.01 var(--stone-h));
+
+  /* Charts: the accent in three steps, then stone. A second series is a
+     shade of the first, never a new hue. They follow the accent: written
+     with a fixed hue, a shop that chose its own colour kept the old one in
+     every chart. */
+  --chart-1: oklch(0.48 var(--accent-c) var(--accent-h));
+  --chart-2: oklch(0.62 calc(var(--accent-c) * 0.88) var(--accent-h));
+  --chart-3: oklch(0.75 calc(var(--accent-c) * 0.65) var(--accent-h));
+  --chart-4: oklch(0.7 0.01 var(--stone-h));
+  --chart-5: oklch(0.85 0.006 var(--stone-h));
+
+  --sidebar: oklch(0.965 0.003 var(--stone-h));
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: oklch(0.93 0.004 var(--stone-h));
+  --sidebar-accent-foreground: var(--foreground);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
+  color-scheme: light;
+}
+
+.dark {
+  /* Basalt: the same stone and ink hues, chosen for a dark ground rather
+     than inverted from the light set. */
+  --background: oklch(0.175 0.006 var(--ink-h));
+  --foreground: oklch(0.925 0.004 var(--stone-h));
+  --card: oklch(0.205 0.007 var(--ink-h));
+  --popover: oklch(0.225 0.008 var(--ink-h));
+  --primary: oklch(0.72 0.09 var(--accent-h));
+  --primary-foreground: oklch(0.18 0.02 var(--accent-h));
+  --primary-text: oklch(0.78 0.085 var(--accent-h));
+  --primary-tint: oklch(0.28 0.035 var(--accent-h));
+  --secondary: oklch(0.25 0.008 var(--ink-h));
+  --muted: oklch(0.25 0.008 var(--ink-h));
+  --muted-foreground: oklch(0.72 0.01 var(--stone-h));
+  --accent: oklch(0.26 0.008 var(--ink-h));
+  --border: oklch(1 0 0 / 0.1);
+  --input: oklch(1 0 0 / 0.16);
+  --ring: oklch(0.72 0.09 var(--accent-h));
+  --focus-ring: oklch(0.8 0.09 var(--accent-h));
+  --destructive: oklch(0.72 0.16 25);
+  --destructive-solid: oklch(0.55 0.2 27);
+  --warning: oklch(0.8 0.13 78);
+  --info: oklch(0.74 0.12 255);
+  --success: oklch(0.76 0.09 182);
+  --surface-red: oklch(0.27 0.04 25);
+  --surface-yellow: oklch(0.28 0.04 80);
+  --surface-blue: oklch(0.26 0.035 255);
+  --surface-green: oklch(0.26 0.03 182);
+  --column: oklch(0.38 0.008 var(--ink-h));
+  --column-strong: oklch(0.6 0.008 var(--stone-h));
+  --chart-1: oklch(0.72 var(--accent-c) var(--accent-h));
+  --chart-2: oklch(0.6 calc(var(--accent-c) * 0.88) var(--accent-h));
+  --chart-3: oklch(0.48 calc(var(--accent-c) * 0.65) var(--accent-h));
+  --chart-4: oklch(0.55 0.01 var(--stone-h));
+  --chart-5: oklch(0.4 0.008 var(--stone-h));
+  --sidebar: oklch(0.155 0.006 var(--ink-h));
+  --sidebar-accent: oklch(0.24 0.008 var(--ink-h));
+  --sidebar-border: oklch(1 0 0 / 0.08);
+  color-scheme: dark;
+}
+
+
+@theme inline {
+  --font-sans: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'Geist Mono Variable', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-heading: var(--font-sans);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+  --animate-spin: spin 0.6s linear infinite;
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-text: var(--primary-text);
+  --color-primary-tint: var(--primary-tint);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-solid: var(--destructive-solid);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-info: var(--info);
+  --color-surface-red: var(--surface-red);
+  --color-surface-yellow: var(--surface-yellow);
+  --color-surface-blue: var(--surface-blue);
+  --color-surface-green: var(--surface-green);
+  --color-column: var(--column);
+  --color-column-strong: var(--column-strong);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* One corner everywhere. A ladder of radii (0.6x for badges, 1.4x for
+     cards) is what makes nested boxes look slightly off at the corners.
+     rounded-full stays round: it is for dots and avatars only. */
+  --radius-xs: var(--radius);
+  --radius-sm: var(--radius);
+  --radius-md: var(--radius);
+  --radius-lg: var(--radius);
+  --radius-xl: var(--radius);
+  --radius-2xl: var(--radius);
+  --radius-3xl: var(--radius);
+  --radius-4xl: var(--radius);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    scrollbar-gutter: stable;
+    touch-action: manipulation;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+    font-feature-settings: 'ss01' off;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
+  }
+  /* Figures line up in every table and tile without each one asking. */
+  table, [data-numeric] {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Keyboard-opened surfaces (the command palette, the shortcut sheet) open
+   with no motion: they are opened many times a day. */
+:where([data-slot='dialog-portal'], [data-slot='sheet-portal']):has(.surface-instant)
+  :where([data-slot='dialog-overlay'], [data-slot='sheet-overlay']),
+.surface-instant {
+  animation-duration: 0s;
+  transition-duration: 0s;
+}
+
+/* Every control at least 44px under a finger, by pointer rather than width,
+   so the desktop keeps its operator density. Buttons, toggles and tabs grow
+   an invisible target of their own (data-own-target) instead. */
+@media (pointer: coarse) {
+  :where(
+    button:not([data-own-target]),
+    [role='button']:not([data-own-target]),
+    [role='menuitem'],
+    [role='menuitemradio'],
+    [role='option'],
+    a[href]:not([data-own-target]),
+    input:not([type='hidden'], [type='checkbox'], [type='radio'], [type='range'])
+  ) {
+    min-height: 44px;
+  }
+  :where(
+    input:not([type='checkbox'], [type='radio'], [type='range'], [type='file'], [type='button'], [type='submit']),
+    textarea
+  ) {
+    font-size: 16px;
+  }
+}
+
+:root {
+  --rail-gutter: 0.5rem;
+  --rail-button: 2rem;
+  --rail-button-pad: 0.5rem;
+}
+
+@property --phone-bar {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0px;
+}
+@media (width < 48rem) {
+  :root:has(nav[aria-label='Primary']) {
+    --phone-bar: calc(3.5rem + 1px + env(safe-area-inset-bottom));
+  }
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 180ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+/* A screen arriving: opacity only, from 40%, so a page change never blinks
+   to empty and never moves the layout. */
+@keyframes screen-enter {
+  from { opacity: 0.4; }
+  to { opacity: 1; }
+}
+.screen-enter {
+  animation: screen-enter 160ms cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+/* A skeleton that would only flash for a moment stays invisible: most
+   requests to the fake answer inside 150ms, as most real ones should. */
+@keyframes delayed-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.delayed-in {
+  animation: delayed-in 150ms ease-out 150ms both;
+}
+
+:root {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in oklab, var(--foreground) 18%, transparent) transparent;
+}
+
+/* Keyboard focus, the same everywhere: a 2px line in the accent. Unlayered, so
+   it beats a component's own outline-none. Mouse clicks never draw it. */
+:where(a[href], button, summary, [role='button'], [role='link'], [role='tab'], [role='switch'], [role='checkbox'], [role='radio'], [role='slider'], [role='option'], [tabindex]:not([tabindex='-1'])):focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+:where(tr, [data-slot='tabs-trigger'], [data-slot='sidebar-menu-button']):focus-visible {
+  outline-offset: -2px;
+}
+
+/* The accent as text: always the text step, so links and "Clear" labels
+   keep their contrast on both grounds. */
+:is(.text-primary) {
+  color: var(--primary-text);
+}
+
+#main-content :where(p, h1, h2, h3, h4, li, dd, dt, label, blockquote) {
+  overflow-wrap: anywhere;
+}
+
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+@media print {
+  [data-slot='sidebar'], [data-print='hide'], [data-slot='sidebar-inset'] > header, nav[aria-label='Primary'] {
+    display: none !important;
+  }
+  html, body { background: #fff !important; }
+}
+
+/*
+ * A table wider than its frame scrolls inside it; this shows that it does.
+ * Two background layers stay put with the content (local) and cover two
+ * shadows that stay with the frame (scroll), so a shadow appears only on a
+ * side with more to see, and nothing is drawn when the table fits.
+ */
+.scroll-fade {
+  background:
+    linear-gradient(to right, var(--card), var(--card)) left / 24px 100% no-repeat local,
+    linear-gradient(to left, var(--card), var(--card)) right / 24px 100% no-repeat local,
+    linear-gradient(to right, color-mix(in oklab, var(--foreground) 22%, transparent), transparent) left / 20px 100% no-repeat scroll,
+    linear-gradient(to left, color-mix(in oklab, var(--foreground) 22%, transparent), transparent) right / 20px 100% no-repeat scroll,
+    var(--card);
+}
