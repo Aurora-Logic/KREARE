@@ -126,3 +126,13 @@ export function FormSection({ title, description, children, columns = 'auto' }) 
         </section>
     );
 }
+
+/** The foot of every form, held at the bottom of the screen while the form scrolls under it.
+ *  Its negative margins cancel the content padding, so it meets the edges and the bottom. */
+export function SaveBarFrame({ children }) {
+    return (
+        <div className="sticky bottom-0 z-10 -mx-4 -mb-4 flex flex-wrap items-center justify-between gap-3 border-t bg-background px-4 py-3 sm:-mx-6 sm:-mb-6 sm:px-6">
+            {children}
+        </div>
+    );
+}

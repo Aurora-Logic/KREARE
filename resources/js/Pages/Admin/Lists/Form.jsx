@@ -16,7 +16,7 @@ import {
     AlertDialogHeader,
     AlertDialogTitle,
 } from '@/components/ui/alert-dialog';
-import { FormSection } from '@/components/admin/fields';
+import { FormSection, SaveBarFrame } from '@/components/admin/fields';
 import { UnsavedGuard } from '@/components/admin/UnsavedGuard';
 import { formatDateTime } from '@/lib/dates';
 import { LISTS } from './config';
@@ -91,7 +91,7 @@ export default function ListForm({ list, row }) {
                     </div>
                 </FormSection>
 
-                <div className="sticky bottom-0 -mx-4 flex flex-wrap items-center justify-between gap-3 border-t bg-background px-4 py-3 sm:-mx-6 sm:px-6">
+                <SaveBarFrame>
                     <p className={errorCount ? 'text-sm text-destructive' : 'text-sm text-muted-foreground'} aria-live="polite">
                         {errorCount ? `${errorCount} ${errorCount === 1 ? 'field needs' : 'fields need'} another look.` : form.processing ? 'Saving…' : form.isDirty ? 'Unsaved changes' : row ? 'Saved' : 'Not added yet'}
                     </p>
@@ -103,7 +103,7 @@ export default function ListForm({ list, row }) {
                             {form.processing ? 'Saving…' : row ? 'Save changes' : `Add ${cfg.noun}`}
                         </Button>
                     </div>
-                </div>
+                </SaveBarFrame>
             </form>
 
             {row && (

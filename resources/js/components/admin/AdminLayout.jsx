@@ -7,7 +7,6 @@ import {
     Menu,
     PanelLeftClose,
     PanelLeft,
-    Blocks,
     Inbox,
     PanelsTopLeft,
     Sparkles,
@@ -77,7 +76,6 @@ const navGroups = [
             { name: 'Settings', href: '/admin/settings', icon: Settings },
             // Users is for admins; editors change the website only.
             { name: 'Users', href: '/admin/users', icon: Users, roles: ['super_admin', 'admin'] },
-            { name: 'Components', href: '/admin/components', icon: Blocks },
         ],
     },
 ];
@@ -365,8 +363,10 @@ export default function AdminLayout({ children, title, breadcrumbs }) {
                 </header>
 
                 {/* Content */}
-                <main className="flex-1 overflow-y-auto bg-background p-4 sm:p-6">
-                    {children}
+                {/* The padding sits inside the scroller, not on it: a scroller's own padding insets where
+                    sticky children stop, so a form's save bar floated 24px up with fields showing beneath. */}
+                <main className="flex-1 overflow-y-auto bg-background">
+                    <div className="p-4 sm:p-6">{children}</div>
                 </main>
             </div>
         </div>

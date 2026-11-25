@@ -1,7 +1,7 @@
 import AdminLayout from '../../../components/admin/AdminLayout';
 import { Head, useForm } from '@inertiajs/react';
 import { Button } from '@/components/ui/button';
-import { FormSection, ImageField, TextField } from '@/components/admin/fields';
+import { FormSection, ImageField, SaveBarFrame, TextField } from '@/components/admin/fields';
 import { UnsavedGuard } from '@/components/admin/UnsavedGuard';
 
 // How people reach the studio, and the brand marks.
@@ -40,7 +40,7 @@ export default function SettingsEdit({ settings }) {
 export function SaveBar({ form, label = 'Save changes' }) {
     const errorCount = Object.keys(form.errors).length;
     return (
-        <div className="sticky bottom-0 -mx-4 flex flex-wrap items-center justify-between gap-3 border-t bg-background px-4 py-3 sm:-mx-6 sm:px-6">
+        <SaveBarFrame>
             <p className={errorCount ? 'text-sm text-destructive' : 'text-sm text-muted-foreground'} aria-live="polite">
                 {errorCount ? `${errorCount} ${errorCount === 1 ? 'field needs' : 'fields need'} another look.` : form.processing ? 'Saving…' : form.isDirty ? 'Unsaved changes' : 'Saved'}
             </p>
@@ -48,6 +48,6 @@ export function SaveBar({ form, label = 'Save changes' }) {
                 {form.isDirty && !form.processing && <Button type="button" variant="outline" onClick={() => { form.reset(); form.clearErrors(); }}>Discard</Button>}
                 <Button type="submit" disabled={!form.isDirty || form.processing}>{form.processing ? 'Saving…' : label}</Button>
             </div>
-        </div>
+        </SaveBarFrame>
     );
 }

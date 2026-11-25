@@ -8,7 +8,7 @@ import { Card } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
-import { FormSection, ImageField, TextField } from '@/components/admin/fields';
+import { FormSection, ImageField, SaveBarFrame, TextField } from '@/components/admin/fields';
 import { SortableList } from '@/components/admin/SortableList';
 import { UnsavedGuard } from '@/components/admin/UnsavedGuard';
 import { formatDateTime } from '@/lib/dates';
@@ -93,7 +93,7 @@ export default function SectionEdit({ section }) {
                     </FormSection>
                 ))}
 
-                <div className="sticky bottom-0 -mx-4 flex flex-wrap items-center justify-between gap-3 border-t bg-background px-4 py-3 sm:-mx-6 sm:px-6">
+                <SaveBarFrame>
                     <p className={errorCount ? 'text-sm text-destructive' : 'text-sm text-muted-foreground'} aria-live="polite">
                         {errorCount ? `${errorCount} ${errorCount === 1 ? 'field needs' : 'fields need'} another look.` : form.processing ? 'Saving…' : form.isDirty ? 'Unsaved changes' : 'Saved'}
                     </p>
@@ -101,7 +101,7 @@ export default function SectionEdit({ section }) {
                         {form.isDirty && !form.processing && <Button type="button" variant="outline" onClick={() => { form.reset(); form.clearErrors(); }}>Discard</Button>}
                         <Button type="submit" disabled={!form.isDirty || form.processing}>{form.processing ? 'Saving…' : 'Save changes'}</Button>
                     </div>
-                </div>
+                </SaveBarFrame>
             </form>
         </AdminLayout>
     );

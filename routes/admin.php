@@ -12,7 +12,6 @@ use App\Http\Controllers\Admin\UserController;
 use App\Http\Middleware\AdminAccess;
 use App\Http\Middleware\AdminOnly;
 use Illuminate\Support\Facades\Route;
-use Inertia\Inertia;
 
 /*
 |--------------------------------------------------------------------------
@@ -64,9 +63,6 @@ Route::middleware(['auth', AdminAccess::class])->group(function () {
 
     // The static website on Vercel
     Route::post('/publish', [PublishController::class, 'store'])->middleware('throttle:6,1')->name('admin.publish');
-
-    // shadcn/ui component showcase, kept behind sign-in rather than public
-    Route::get('/components', fn () => Inertia::render('Showcase'))->name('admin.showcase');
 
     // Users (admin + super_admin only)
     Route::middleware(AdminOnly::class)->group(function () {
