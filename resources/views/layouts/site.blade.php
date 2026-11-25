@@ -91,7 +91,7 @@ body.lock{overflow:auto}
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Talent photo">
   <button class="lbx" id="lbx">Close</button>
   <button class="lbn prev" id="lbp" aria-label="Previous">←</button>
-  <img id="lbi" src="" alt="">
+  <img id="lbi" alt="">
   <button class="lbn next" id="lbn" aria-label="Next">→</button>
   <div class="c" id="lbc"></div>
 </div>
