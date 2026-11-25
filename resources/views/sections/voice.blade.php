@@ -8,7 +8,7 @@
 <section class="sec on-white">
   <div class="wrap">
     <x-eyebrow num="11">How we talk</x-eyebrow>
-    <h2 class="traits rv">Human<span class="x">×</span>Bold<span class="x">×</span>Collaborative<span class="x">×</span>Restless</h2>
+    <h2 class="traits rv">Human<span class="x">×</span><wbr>Bold<span class="x">×</span><wbr>Collaborative<span class="x">×</span><wbr>Restless</h2>
     <div class="traits-note"><span class="note tr rv">we'd rather be weird than boring.</span></div>
     <div class="voice-grid">
       <span class="label">We say</span><span class="label">We don't say</span>

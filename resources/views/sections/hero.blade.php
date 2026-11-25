@@ -1,7 +1,7 @@
 <header class="hero" id="top">
   <canvas id="fp" aria-hidden="true"></canvas>
   <div class="hero-c">
-    <div class="mark"><img src="{{ asset('img/mark.png') }}" alt="KREARE" width="445" height="350"></div>
+    <div class="mark"><img src="{{ asset('img/mark.png') }}"alt="KREARE"></div>
     <h1 class="disp" aria-label="CREATED BY HUMANS.">
       <span class="w"><span style="animation-delay:1.3s">CREATED</span></span>
       <span class="w"><span style="animation-delay:1.45s">BY</span></span>

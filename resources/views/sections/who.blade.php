@@ -4,7 +4,7 @@
     <h2 class="big" id="mf"><b>KREARE</b> brings brands, artists and creative possibilities together.</h2>
     <div class="who-row">
       <p class="rv">We operate across media, marketing, entertainment and experiences, creating integrated solutions that help our partners build presence, relevance and long-term value.</p>
-      <div class="pair rv d1">Brands<span class="x">×</span>Artists<span class="x">×</span>Businesses</div>
+      <div class="pair rv d1">Brands<span class="x">×</span><wbr>Artists<span class="x">×</span><wbr>Businesses</div>
     </div>
     <div class="stats">
       <div class="rv"><b data-count="360" data-suf="°">0°</b><small>Media &amp; marketing</small></div>

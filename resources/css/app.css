@@ -110,7 +110,7 @@ body.lock{overflow:hidden}
 .faq .a>div{overflow:hidden}
 .faq .a p{padding:0 60px 30px 0;font-size:19px;max-width:820px;opacity:.75}
 .faq .a .note{display:block;margin:-14px 0 30px}
-.toast{position:fixed;left:50%;bottom:26px;z-index:320;transform:translate(-50%,140%);background:var(--white);color:var(--red);border-radius:999px;padding:14px 22px;font-family:var(--hand);font-size:26px;line-height:1;box-shadow:0 20px 50px rgba(0,0,0,.35);transition:transform .6s var(--ease);white-space:nowrap;pointer-events:none}
+.toast{position:fixed;left:50%;bottom:26px;z-index:320;transform:translate(-50%,calc(100% + 40px));background:var(--white);color:var(--red);border-radius:999px;padding:14px 22px;font-family:var(--hand);font-size:26px;line-height:1;box-shadow:0 20px 50px rgba(0,0,0,.35);transition:transform .6s var(--ease);white-space:nowrap;pointer-events:none}
 .toast.on{transform:translate(-50%,0)}
 .chai small{display:block}
 .loader .lmsg{font-family:var(--hand);font-size:28px;color:var(--white);height:30px;opacity:.9}
@@ -459,7 +459,8 @@ footer{position:relative;overflow:hidden;background:var(--black)}
 #faq{border-top:1px solid var(--k15)}
 
 /* ---------- enquiry form (the back of the signed card) ---------- */
-.pad{min-height:410px}
+.pad{min-height:410px;transition:min-height .5s var(--ease)}
+.pad.sent{min-height:540px}
 .done .hi{font-family:var(--hand);font-size:44px;line-height:1}
 .done .hi-sub{font-family:var(--hand);font-size:22px;opacity:.85;margin:2px 0 14px}
 .ef{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px}
@@ -483,6 +484,6 @@ footer{position:relative;overflow:hidden;background:var(--black)}
 .pad.thanked .thanks{display:flex}
 .thanks b{display:block;margin-top:14px;font-size:22px;user-select:all}
 .thanks p{margin-top:10px;font-size:16px;opacity:.9}
-@media (max-width:560px){.ef{grid-template-columns:1fr}.pad{min-height:470px}}
+@media (max-width:560px){.ef{grid-template-columns:1fr}.pad.sent{min-height:640px}}
 .brands a{display:block;height:100%}
 .thanks .ty{font-size:48px;line-height:1}

@@ -36,7 +36,7 @@ body.lock{overflow:auto}
 </svg>
 
 <div class="loader" id="loader" aria-hidden="true">
-  <div class="lm"><img src="{{ asset('img/mark-red.png') }}" alt="" width="445" height="350"></div>
+  <div class="lm"><img src="{{ asset('img/mark-red.png') }}"alt=""></div>
   <div class="ln">KREARE <span class="ll"><i id="lbar"></i></span> <b id="lnum">0</b></div>
   <div class="lmsg" id="lmsg">sharpening pencils…</div>
 </div>
@@ -49,7 +49,7 @@ body.lock{overflow:auto}
 @endphp
 
 <nav class="nav" id="nav" aria-label="Main">
-  <a href="#top" class="brand" aria-label="KREARE home"><img src="{{ asset('img/mark.png') }}" alt="" width="445" height="350"><b>KREARE</b></a>
+  <a href="#top" class="brand" aria-label="KREARE home"><img src="{{ asset('img/mark.png') }}"alt=""><b>KREARE</b></a>
   <ul id="navl">
     @foreach ($navLinks as $id => $text)
       <li><a href="#{{ $id }}">{{ $text }}</a></li>
