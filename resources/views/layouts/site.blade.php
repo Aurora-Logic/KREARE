@@ -3,19 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>KREARE — CREATED BY HUMANS.</title>
-<meta name="description" content="KREARE brings brands, artists and creative possibilities together. A premium 360° media and marketing agency in Mumbai. Content · Branding · Production.">
+<title>{{ $seo['title'] }}</title>
+<meta name="description" content="{{ $seo['description'] }}">
+@unless ($seo['index'])<meta name="robots" content="noindex, nofollow">@endunless
 <meta name="theme-color" content="#8C1919">
 <link rel="canonical" href="{{ url('/') }}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="{{ url('/') }}">
-<meta property="og:title" content="KREARE — CREATED BY HUMANS.">
-<meta property="og:description" content="Not a conventional agency. Content · Branding · Production.">
-<meta property="og:image" content="{{ asset('img/og.jpg') }}">
+<meta property="og:site_name" content="KREARE">
+<meta property="og:title" content="{{ $seo['shareTitle'] }}">
+<meta property="og:description" content="{{ $seo['shareDescription'] }}">
+<meta property="og:image" content="{{ $seo['shareImage'] }}">
+<meta property="og:locale" content="en_IN">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ $seo['shareTitle'] }}">
+<meta name="twitter:description" content="{{ $seo['shareDescription'] }}">
+<meta name="twitter:image" content="{{ $seo['shareImage'] }}">
 <meta name="csrf-token" content="{{ csrf_token() }}">
-<link rel="icon" href="{{ asset('img/icon.png') }}">
-<link rel="apple-touch-icon" href="{{ asset('img/icon.png') }}">
+<link rel="icon" href="{{ $seo['favicon'] }}">
+<link rel="apple-touch-icon" href="{{ $seo['favicon'] }}">
+{{-- JSON_HEX_TAG keeps admin-entered text from closing the script element. --}}
+<script type="application/ld+json">{!! json_encode($seo['jsonLd'], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP) !!}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Nanum+Pen+Script&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
@@ -36,34 +44,34 @@ body.lock{overflow:auto}
 </svg>
 
 <div class="loader" id="loader" aria-hidden="true">
-  <div class="lm"><img src="{{ asset('img/mark-red.png') }}"alt=""></div>
+  <div class="lm"><img src="{{ \App\Content\Media::url($s['logo_red']) }}" alt=""></div>
   <div class="ln">KREARE <span class="ll"><i id="lbar"></i></span> <b id="lnum">0</b></div>
-  <div class="lmsg" id="lmsg">sharpening pencils…</div>
+  <div class="lmsg" id="lmsg" data-msgs="{{ json_encode($c['header']['loaderMessages']) }}">{{ $c['header']['loaderMessages'][0] ?? '' }}</div>
 </div>
 <div class="prog" id="prog"></div>
 <div class="cur" id="cur"></div>
 <div class="cur-ring" id="ring"><span id="ringT">VIEW</span></div>
 
 @php
-    $navLinks = ['who' => 'Studio', 'services' => 'Services', 'talent' => 'Talent', 'clients' => 'Clients', 'founder' => 'Founder'];
+    $h = $c['header'];
 @endphp
 
 <nav class="nav" id="nav" aria-label="Main">
-  <a href="#top" class="brand" aria-label="KREARE home"><img src="{{ asset('img/mark.png') }}"alt=""><b>KREARE</b></a>
+  <a href="#top" class="brand" aria-label="KREARE home"><img src="{{ $logo }}" alt=""><b>KREARE</b></a>
   <ul id="navl">
-    @foreach ($navLinks as $id => $text)
+    @foreach ($nav as $id => $text)
       <li><a href="#{{ $id }}">{{ $text }}</a></li>
     @endforeach
   </ul>
   <div class="nav-r">
-    <span class="clock"><i></i>Mumbai <span id="time">--:--</span></span>
-    <a class="pill" href="#contact">Let's create</a>
+    <span class="clock"><i></i>{{ $h['clockCity'] }} <span id="time">--:--</span></span>
+    <a class="pill" href="#contact">{{ $h['navCta'] }}</a>
   </div>
   <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
 </nav>
 {{-- Same destinations as the desktop nav, plus Contact, so mobile visitors can reach Founder too. --}}
 <div class="menu" id="menu">
-  @foreach ($navLinks + ['contact' => 'Contact'] as $id => $text)
+  @foreach ($nav + ['contact' => $h['navContact']] as $id => $text)
     <a class="big" href="#{{ $id }}">{{ $text }}</a>
   @endforeach
   <div class="meta">{{ $s['phone'] }}<br>{{ $s['email'] }}<br>{{ '@'.$s['instagram'] }}</div>
@@ -82,20 +90,21 @@ body.lock{overflow:auto}
   <div class="c" id="lbc"></div>
 </div>
 
+@php $f = $c['footer']; @endphp
 <footer>
-  <img class="crop" src="{{ asset('img/mark-red.png') }}" alt="" aria-hidden="true" loading="lazy">
+  <img class="crop" src="{{ \App\Content\Media::url($s['logo_red']) }}" alt="" aria-hidden="true" loading="lazy">
   <div class="foot-big">
-    <p class="note w rv tl">you scrolled all the way down. that's commitment.<br>we like that in a partner.</p>
-    <p class="disp rv">Now, go create<span class="dot">.</span></p>
-    <div class="rv d2 sig-wrap"><span class="sig">— the humans at KREARE</span></div>
+    @if ($f['note'])<p class="note w rv tl">@br($f['note'])</p>@endif
+    <p class="disp rv">{{ $f['statement'] }}<span class="dot">.</span></p>
+    <div class="rv d2 sig-wrap"><span class="sig">{{ $f['signature'] }}</span></div>
   </div>
   <nav class="flinks" aria-label="Footer">
-    @foreach ($navLinks + ['faq' => 'FAQ'] as $id => $text)
+    @foreach ($nav + ($show['faq'] ? ['faq' => $h['navFaq']] : []) as $id => $text)
       <a href="#{{ $id }}">{{ $text }}</a>
     @endforeach
     <a href="https://instagram.com/{{ $s['instagram'] }}" target="_blank" rel="noopener">Instagram ↗</a>
   </nav>
-  <div class="foot"><span class="wm">KREARE</span><span>CREATED BY HUMANS.</span><span>© {{ now()->year }} KREARE · Mumbai</span><button class="top-btn" id="topb">Back to top ↑</button></div>
+  <div class="foot"><span class="wm">KREARE</span><span>{{ $f['tagline'] }}</span><span>© {{ now()->year }} {{ $f['copyright'] }}</span><button class="top-btn" id="topb">Back to top ↑</button></div>
 </footer>
 </body>
 </html>

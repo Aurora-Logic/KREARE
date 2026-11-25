@@ -1,8 +1,8 @@
 <section class="sec on-white" id="faq">
   <div class="wrap">
     <div class="head">
-      <div><x-eyebrow num="12">Honest answers</x-eyebrow><h2 class="h1 title split">Questions people actually ask.</h2></div>
-      <span class="note tr rv d2">(and a few they're too<br>polite to ask)</span>
+      <div><x-eyebrow :num="$n">{{ $x['eyebrow'] }}</x-eyebrow><h2 class="h1 title split">{{ $x['title'] }}</h2></div>
+      @if ($x['note'])<span class="note tr rv d2">@br($x['note'])</span>@endif
     </div>
     <ul class="faq" id="faqL">
       @foreach ($faqs as $faq)

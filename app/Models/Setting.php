@@ -20,14 +20,23 @@ class Setting extends Model
      * install, or a field added after the settings were last edited).
      */
     public const DEFAULTS = [
+        // contact
         'phone' => '+91 816 999 5227',
         'email' => 'hello@krearemedia.com',
         'notify_email' => 'hello@krearemedia.com',
         'instagram' => 'krearemedia',
         'address' => '401, Crescent Tower, Off New Link Road, Veera Desai Industrial Estate, Andheri West, Mumbai 400102',
-        'founder_name' => 'Suriya',
-        'founder_bio' => 'Suriya is curious by instinct. Whenever a new product appears, she is already picturing how it should meet the world: the story, the look, the moment. KREARE is that instinct turned into a studio, with her eye on every stage from first idea to final cut.',
-        'founder_quote' => 'Every time something new comes out, I picture how it should meet the world.',
+        // search and sharing
+        'seo_title' => 'KREARE — CREATED BY HUMANS.',
+        'seo_description' => 'KREARE brings brands, artists and creative possibilities together. A premium 360° media and marketing agency in Mumbai. Content · Branding · Production.',
+        'share_title' => 'KREARE — CREATED BY HUMANS.',
+        'share_description' => 'Not a conventional agency. Content · Branding · Production.',
+        'share_image' => 'img/og.jpg',
+        'favicon' => 'img/icon.png',
+        'allow_indexing' => '1',
+        // brand marks
+        'logo_light' => 'img/mark.png',
+        'logo_red' => 'img/mark-red.png',
     ];
 
     /** @return array<string, string> */

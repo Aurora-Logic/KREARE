@@ -8,22 +8,22 @@
   <div class="wrap">
     <div class="cta-grid">
       <div>
-        <x-eyebrow num="13">Contact</x-eyebrow>
-        <h2 class="rv">KREARE <span class="x">×</span><br><span class="rot" id="rot2"><b>You</b></span></h2>
-        <p class="sub-h rv">Every great idea starts where two lines meet.</p>
-        <p class="lead rv d1">Ours starts with a signature. Leave yours, and we'll take it from there.</p>
-        <span class="note tr rv d2 pad-arrow">yes, with your finger.<br>we're old-school like that.<svg class="dd" style="width:100px;height:50px;right:-124px;top:8px" viewBox="0 0 120 60" aria-hidden="true"><path pathLength="1" d="M5 8 C 40 2, 82 18, 106 48"/><path pathLength="1" d="M90 44 L106 48 L103 32"/></svg></span>
+        <x-eyebrow :num="$n">{{ $x['eyebrow'] }}</x-eyebrow>
+        <h2 class="rv">{{ $x['titleLead'] }} <span class="x">×</span><br><span class="rot" id="rot2" data-words="{{ json_encode($x['rotatorWords']) }}"><b>{{ $x['rotatorWords'][0] ?? '' }}</b></span></h2>
+        <p class="sub-h rv">{{ $x['subtitle'] }}</p>
+        <p class="lead rv d1">{{ $x['lead'] }}</p>
+        @if ($x['note'])<span class="note tr rv d2 pad-arrow">@br($x['note'])<svg class="dd" style="width:100px;height:50px;right:-124px;top:8px" viewBox="0 0 120 60" aria-hidden="true"><path pathLength="1" d="M5 8 C 40 2, 82 18, 106 48"/><path pathLength="1" d="M90 44 L106 48 L103 32"/></svg></span>@endif
       </div>
       <div @class(['pad', 'rv', 'd1', 'signed' => $formOpen, 'sent' => $formOpen, 'thanked' => $sent]) id="pad">
-        <x-stamp href="#top" label="Back to top" filled />
-        <div class="pad-top"><span>Project No. <span id="pno">{{ $sent ?? sprintf('%03d', random_int(100, 999)) }}</span></span><span>CREATED BY HUMANS.</span></div>
+        <x-stamp href="#top" label="Back to top" :text="$c['hero']['stamp']" :logo="$logo" filled />
+        <div class="pad-top"><span>Project No. <span id="pno">{{ $sent ?? sprintf('%03d', random_int(100, 999)) }}</span></span><span>{{ $c['footer']['tagline'] }}</span></div>
         <canvas id="sig" aria-label="Signature pad"></canvas>
-        <div class="hint" aria-hidden="true">sign here</div>
+        <div class="hint" aria-hidden="true">{{ $x['padHint'] }}</div>
         <div class="pad-bot"><span class="sx" aria-hidden="true">×</span><div class="lab-row"><button type="button" id="clr">Clear</button><button type="button" class="go" id="send">Let's create →</button></div></div>
 
         <div class="done" id="done">
-          <p class="hi">Welcome, human.</p>
-          <p class="hi-sub">(robots can't sign like that. we checked.) now tell us what you're making:</p>
+          <p class="hi">{{ $x['welcome'] }}</p>
+          <p class="hi-sub">{{ $x['welcomeSub'] }}</p>
           <form class="ef" id="ef" method="post" action="{{ route('enquiries.store') }}" novalidate>
             @csrf
             <input type="hidden" name="signature" id="sigdata">
@@ -55,8 +55,9 @@
             </div>
           </form>
           <div class="thanks" role="status">
-            <div class="note w ty">Got it. Thank you.</div>
-            <p>Project No. <span id="ref">{{ $sent }}</span> is on our desk. We'll write back soon. Can't wait?</p>
+            <div class="note w ty">{{ $x['thanksTitle'] }}</div>
+            {{-- {project} is where the enquiry's number goes; the script fills it after sending. --}}
+            <p>{!! str_replace(e('{project}'), '<span id="ref">'.e($sent).'</span>', e($x['thanksBody'])) !!}</p>
             <b>{{ $s['email'] }}</b>
             <p>{{ $s['phone'] }}</p>
             <button type="button" class="copy" id="copy" data-email="{{ $s['email'] }}">Copy email</button>

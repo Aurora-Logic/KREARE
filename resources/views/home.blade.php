@@ -2,16 +2,9 @@
 
 @section('content')
     @include('sections.hero')
-    @include('sections.who')
-    @include('sections.positioning')
-    @include('sections.why')
-    @include('sections.services')
-    @include('sections.disciplines')
-    @include('sections.talent')
-    @include('sections.clients')
-    @include('sections.vision')
-    @include('sections.founder')
-    @include('sections.voice')
-    @include('sections.faq')
-    @include('sections.contact')
+    @foreach (['who', 'positioning', 'principles', 'services', 'disciplines', 'talent', 'clients', 'vision', 'founder', 'voice', 'faq', 'contact'] as $key)
+        @if ($show[$key])
+            @include('sections.'.$key, ['x' => $c[$key], 'n' => $num[$key] ?? null])
+        @endif
+    @endforeach
 @endsection

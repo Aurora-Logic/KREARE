@@ -1,8 +1,8 @@
 <section class="sec on-white">
   <div class="wrap">
     <div class="head">
-      <div><x-eyebrow num="05">Disciplines</x-eyebrow><h2 class="h1 title split">{{ ucfirst(\Illuminate\Support\Number::spell($disciplines->count())) }} disciplines. One team.</h2></div>
-      <span class="note tr rv d2">all under one roof.<br>(it's a big roof.)<x-arrow-down style="width:30px;height:60px;left:-42px;top:26px" /></span>
+      <div><x-eyebrow :num="$n">{{ $x['eyebrow'] }}</x-eyebrow><h2 class="h1 title split">{{ str_replace('{count}', ucfirst(\Illuminate\Support\Number::spell($disciplines->count())), $x['title']) }}</h2></div>
+      @if ($x['note'])<span class="note tr rv d2">@br($x['note'])<x-arrow-down style="width:30px;height:60px;left:-42px;top:26px" /></span>@endif
     </div>
     <ol class="disc">
       @foreach ($disciplines as $d)
