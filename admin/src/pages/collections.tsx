@@ -1,9 +1,9 @@
 import { useState, type ReactNode } from 'react';
-import { ImagesIcon, ListNumbersIcon, PlusIcon, QuestionIcon, SparkleIcon, StorefrontIcon, TrashIcon } from '@phosphor-icons/react';
+import { BriefcaseIcon, ImagesIcon, ListNumbersIcon, PlusIcon, QuestionIcon, SparkleIcon, StorefrontIcon, TrashIcon } from '@phosphor-icons/react';
 import { ApiError, fieldError, mediaUrl } from '@/api/client';
 import { api } from '@/api/endpoints';
 import { keys, useAction, useCollection } from '@/api/queries';
-import type { Client, CollectionName, CollectionTypes, Discipline, Faq, Service, TalentPhoto } from '@/api/types';
+import type { Client, CollectionName, CollectionTypes, Discipline, Faq, Opening, OpeningType, Service, TalentPhoto } from '@/api/types';
 import { useKey } from '@/app/keys';
 import { NOT_YOUR_ROLE, useCan } from '@/lib/session';
 import { ImageField } from '@/parts/image-field';
@@ -343,7 +343,41 @@ const faqs: Config<'faqs'> = {
   ),
 };
 
+const OPENING_TYPE: Record<OpeningType, string> = { full_time: 'Full-time', part_time: 'Part-time', internship: 'Internship', freelance: 'Freelance' };
+
+const openings: Config<'openings'> = {
+  type: 'openings',
+  noun: 'role',
+  icon: <BriefcaseIcon />,
+  where: 'The open roles on /careers, in this order. Applications arrive in Enquiries. The page’s own words are under Page › Careers page.',
+  title: (r) => r.title,
+  detail: (r: Opening) => [r.team, OPENING_TYPE[r.type] ?? r.type, r.location].filter(Boolean).join(' · '),
+  blank: { title: '', team: '', type: 'full_time', location: 'Mumbai · in the studio', summary: '', description: '' },
+  fields: (v, set, err) => (
+    <>
+      <TextField label="Title" value={str(v.title)} onChange={(title) => set({ title })} max={80} error={err('title')} />
+      <div className="grid gap-4 sm:grid-cols-2">
+        <TextField label="Team" value={str(v.team)} onChange={(team) => set({ team })} max={40} required={false} help="Production, Brand, Talent…" error={err('team')} />
+        <TextField label="Where" value={str(v.location)} onChange={(location) => set({ location })} max={80} error={err('location')} />
+      </div>
+      <Field>
+        <FieldLabel>Type</FieldLabel>
+        <ToggleGroup variant="outline" aria-label="Type" value={[v.type ?? 'full_time']} onValueChange={(next: string[]) => next[0] && set({ type: next[0] as OpeningType })} className="self-start">
+          {(Object.keys(OPENING_TYPE) as OpeningType[]).map((t) => (
+            <ToggleGroupItem key={t} value={t}>
+              {OPENING_TYPE[t]}
+            </ToggleGroupItem>
+          ))}
+        </ToggleGroup>
+      </Field>
+      <TextField label="In one line" value={str(v.summary)} onChange={(summary) => set({ summary })} max={200} multiline help="Shown first when the role is opened, in bold." error={err('summary')} />
+      <TextField label="The role" value={str(v.description)} onChange={(description) => set({ description })} max={4000} multiline help="What they will do and who you are looking for. Line breaks are kept." error={err('description')} />
+    </>
+  ),
+};
+
 export const ServicesPage = () => <CollectionScreen config={services} />;
+export const CareersPage = () => <CollectionScreen config={openings} />;
 export const DisciplinesPage = () => <CollectionScreen config={disciplines} />;
 export const ClientsPage = () => <CollectionScreen config={clients} />;
 export const TalentPage = () => <CollectionScreen config={talent} />;

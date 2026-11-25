@@ -41,7 +41,9 @@ class SeoController extends Controller
             .'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
             .'<url><loc>'.e(url('/')).'</loc>'
             .($changed ? '<lastmod>'.\Illuminate\Support\Carbon::parse($changed)->toAtomString().'</lastmod>' : '')
-            .'</url></urlset>'."\n";
+            .'</url>'
+            .(PageSection::resolved()['careers']['visible'] ? '<url><loc>'.e(url('/careers')).'</loc></url>' : '')
+            .'</urlset>'."\n";
 
         return response($xml, 200, ['Content-Type' => 'application/xml; charset=UTF-8']);
     }

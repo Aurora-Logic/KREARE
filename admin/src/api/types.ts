@@ -69,6 +69,8 @@ export interface Discipline extends Row { title: string; aside: string | null }
 export interface Client extends Row { name: string; logo: string; url: string | null }
 export interface TalentPhoto extends Row { image: string; alt: string; row: 1 | 2 }
 export interface Faq extends Row { question: string; answer: string; note: string | null }
+export type OpeningType = 'full_time' | 'part_time' | 'internship' | 'freelance';
+export interface Opening extends Row { title: string; team: string | null; type: OpeningType; location: string; summary: string; description: string }
 
 export interface CollectionTypes {
   services: Service;
@@ -76,6 +78,7 @@ export interface CollectionTypes {
   clients: Client;
   talent: TalentPhoto;
   faqs: Faq;
+  openings: Opening;
 }
 export type CollectionName = keyof CollectionTypes;
 
@@ -113,6 +116,11 @@ export interface Enquiry {
   phone: string | null;
   message: string;
   status: EnquiryStatus;
+  /** A project enquiry (the signed card) or a job application (the careers page). */
+  kind: 'project' | 'career';
+  /** The role applied for, as titled when they applied. */
+  role: string | null;
+  portfolioUrl: string | null;
   createdAt: string;
   signatureUrl: string | null;
 }
@@ -120,6 +128,7 @@ export interface Enquiry {
 export interface EnquiryFilters {
   q?: string;
   status?: string[];
+  kind?: 'project' | 'career';
 }
 
 export interface HomeSummary {

@@ -371,7 +371,7 @@ export function AppShell({ children }: { children?: ReactNode }) {
           </div>
         </header>
         <Suspense fallback={<RouteFallback />}>
-          <main id="main-content" tabIndex={-1} key={pathname} className="screen-enter mx-auto flex w-full max-w-[1400px] min-w-0 flex-1 flex-col gap-5 p-4 pb-[calc(5rem+env(safe-area-inset-bottom))] outline-none md:p-6 md:pb-8">
+          <main id="main-content" tabIndex={-1} key={pathname} className="screen-enter flex w-full min-w-0 flex-1 flex-col gap-5 p-4 pb-[calc(5rem+env(safe-area-inset-bottom))] outline-none md:p-6 md:pb-8">
             {children ?? <Outlet />}
           </main>
         </Suspense>
@@ -387,7 +387,7 @@ export function AppShell({ children }: { children?: ReactNode }) {
 
 function RouteFallback() {
   return (
-    <div role="status" aria-label="Loading" className="delayed-in mx-auto flex w-full max-w-[1400px] flex-col gap-4 p-4 md:p-6">
+    <div role="status" aria-label="Loading" className="delayed-in flex w-full flex-col gap-4 p-4 md:p-6">
       <Skeleton className="h-8 w-64" />
       <Skeleton className="h-28 w-full" />
       <Skeleton className="h-72 w-full" />

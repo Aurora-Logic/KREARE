@@ -142,15 +142,26 @@ export function LinkTabs({ tabs, current, label }: { tabs: { id: string; label: 
   );
 }
 
-/** A section of a form: a heading and its help on the left, the fields on the right from a laptop up. */
-export function FormSection({ title, description, children, className }: { title: string; description?: ReactNode; children: ReactNode; className?: string }) {
+/**
+ * A section of a form: a heading and its help on the left from a laptop up,
+ * the fields on the right in a grid that uses the whole width: one column on
+ * a phone, two from a tablet, three on a wide screen. A single column capped
+ * at 36rem left most of a desktop empty and made long forms twice as tall.
+ *
+ * A field that needs the whole row (a paragraph, a preview, a list, a switch
+ * with its explanation) takes `className={WIDE}`.
+ */
+export function FormSection({ title, description, children, className, columns = 'auto' }: { title: string; description?: ReactNode; children: ReactNode; className?: string; columns?: 'auto' | 'one' }) {
   return (
     <section className={cn('grid gap-4 border-b py-5 first:pt-0 last:border-b-0 lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-8', className)}>
       <div className="flex flex-col gap-1">
         <h2 className="text-sm font-semibold">{title}</h2>
         {description ? <p className="text-muted-foreground text-[13px]">{description}</p> : null}
       </div>
-      <div className="flex min-w-0 max-w-xl flex-col gap-4">{children}</div>
+      <div className={cn('grid min-w-0 content-start gap-x-5 gap-y-4 [&>*]:min-w-0', columns === 'auto' ? 'grid-cols-1 md:grid-cols-2 2xl:grid-cols-3' : 'grid-cols-1')}>{children}</div>
     </section>
   );
 }
+
+/** For a FormSection child that should span the whole row of its grid. */
+export const WIDE = 'col-span-full';

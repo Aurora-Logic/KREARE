@@ -6,7 +6,7 @@ use Symfony\Component\HttpFoundation\BinaryFileResponse;
 
 /**
  * The admin panel is a built single-page app (admin/, built into
- * public/admin). Its own router owns every path under /admin, so each one
+ * public/admin-app). Its own router owns every path under /admin, so each one
  * answers with the same index.html; its scripts and styles are files the web
  * server sends directly.
  */
@@ -14,7 +14,7 @@ class AdminAppController extends Controller
 {
     public function __invoke(): BinaryFileResponse
     {
-        $index = public_path('admin/index.html');
+        $index = public_path('admin-app/index.html');
         abort_unless(is_file($index), 503, 'The admin panel has not been built. Run `npm run build` in admin/.');
 
         return response()->file($index, [

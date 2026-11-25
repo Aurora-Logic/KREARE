@@ -31,7 +31,8 @@ Another admin account: `php artisan tinker` →
 | **Services, Disciplines, Clients, Talent photos, FAQ** | their own tables | the same partials |
 | **Search and sharing**: title, description, share card, icon, indexing | `settings` | `layouts/site.blade.php`, `/robots.txt`, `/sitemap.xml` |
 | **Settings**: phone, email, Instagram, address, where enquiries are emailed, the two logo marks | `settings` | layout, contact section, structured data |
-| **Enquiries**: everyone who signed the card | `enquiries` (+ signature PNGs in `storage/app/private`) | — |
+| **Careers**: open roles; **Page › Careers page**: its words, or hiding the whole page | `openings`, `page_sections` | `resources/views/careers.blade.php` at `/careers` |
+| **Enquiries**: everyone who signed the card, and every job application | `enquiries` (`kind` is `project` or `career`; signature PNGs in `storage/app/private`) | — |
 
 `app/Content/Sections.php` is the single description of the page: each section’s fields, their
 limits, and the launch copy. The API validates against it, the admin draws its forms from it,
@@ -39,6 +40,12 @@ and the page falls back to it for any field never saved. To add a field: add it 
 the section’s partial. The admin needs no change.
 
 Hidden sections drop out of the menu, and the 01, 02, 03 numbering closes up around them.
+
+`/careers` lists the shown roles (each also published as schema.org `JobPosting` data for
+Google's job listings) and takes applications: name, email, phone, a link to their work, and a
+few lines. They arrive in Enquiries as applications and are emailed like enquiries. With no role
+shown, the page says so and still takes general applications. The two seeded roles are
+examples and start hidden.
 
 ## Images
 
@@ -51,7 +58,7 @@ uses, after a day’s grace. It is scheduled daily, so production needs the sche
 ## The admin panel
 
 `admin/` is a React app on the house admin design (`admin/src/ui` is the shared design
-system; `admin/src/pages` are KREARE’s screens). It is built into `public/admin` and served by
+system; `admin/src/pages` are KREARE’s screens). It is built into `public/admin-app` and served by
 Laravel at `/admin`; it talks to `/api/admin` (`routes/api.php`) with the session cookie
 (Sanctum SPA mode). API errors always come back as `{ error: { code, message, fields } }`.
 

@@ -8,7 +8,7 @@ import { NOT_YOUR_ROLE, useCan } from '@/lib/session';
 import { useRecordCrumb } from '@/lib/ui-store';
 import { ImageField } from '@/parts/image-field';
 import { TextField } from '@/parts/text-field';
-import { FormSection, RecordHeader } from '@/ui/components/shared/layout';
+import { FormSection, RecordHeader, WIDE } from '@/ui/components/shared/layout';
 import { NotFound } from '@/ui/components/shared/not-found';
 import { SaveBar } from '@/ui/components/shared/save-bar';
 import { BlockSkeleton, ErrorState } from '@/ui/components/shared/states';
@@ -195,8 +195,8 @@ function RowControls({ index, total, name, onMove, onRemove, removable }: { inde
 function ListEditor({ spec, value, onChange, errorAt }: { spec: FieldSpec; value: string[]; onChange: (v: string[]) => void; errorAt: (path: string) => string | undefined }) {
   const full = value.length >= (spec.maxItems ?? Infinity);
   return (
-    <div className="flex flex-col gap-2">
-      <ol className="flex flex-col gap-2">
+    <div className={`flex flex-col gap-2 ${WIDE}`}>
+      <ol className="grid gap-x-5 gap-y-2 xl:grid-cols-2">
         {value.map((line, i) => {
           const error = errorAt(`${spec.name}.${String(i)}`);
           return (
@@ -226,7 +226,8 @@ function ItemsEditor({ spec, value, onChange, errorAt }: { spec: FieldSpec; valu
   const one = noun(spec.label);
   const blank = Object.fromEntries((spec.fields ?? []).map((f) => [f.name, '']));
   return (
-    <div className="flex flex-col gap-3">
+    <div className={`flex flex-col gap-3 ${WIDE}`}>
+      <div className="grid gap-3 xl:grid-cols-2">
       {value.map((item, i) => (
         <fieldset key={i} className="flex flex-col gap-3 rounded-md border p-3">
           <span className="flex items-center justify-between gap-2">
@@ -249,6 +250,7 @@ function ItemsEditor({ spec, value, onChange, errorAt }: { spec: FieldSpec; valu
           ))}
         </fieldset>
       ))}
+      </div>
       <ErrorLine message={errorAt(spec.name)} />
       <Button type="button" size="sm" variant="outline" className="self-start" disabled={full} title={full ? `Up to ${String(spec.maxItems)}` : undefined} onClick={() => onChange([...value, { ...blank }])}>
         <PlusIcon data-icon="inline-start" />

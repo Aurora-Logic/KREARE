@@ -12,7 +12,7 @@ use Illuminate\Support\Str;
 
 class SearchController extends Controller
 {
-    private const TITLE = ['services' => 'title', 'disciplines' => 'title', 'clients' => 'name', 'talent' => 'alt', 'faqs' => 'question'];
+    private const TITLE = ['services' => 'title', 'disciplines' => 'title', 'clients' => 'name', 'talent' => 'alt', 'faqs' => 'question', 'openings' => 'title'];
 
     public function __invoke(Request $request): JsonResponse
     {

@@ -1,14 +1,23 @@
 <x-mail::message>
+@if ($enquiry->isApplication())
+# Application: {{ $enquiry->role }}
+
+**{{ $enquiry->name }}** applied through the careers page.
+@else
 # Project No. {{ $enquiry->reference }}
 
 **{{ $enquiry->name }}** signed the card on the website.
+@endif
 
 - **Email:** {{ $enquiry->email }}
 @if ($enquiry->phone)
 - **Phone:** {{ $enquiry->phone }}
 @endif
+@if ($enquiry->portfolio_url)
+- **Work:** {{ $enquiry->portfolio_url }}
+@endif
 
-**What they're making**
+**{{ $enquiry->isApplication() ? 'About them' : "What they're making" }}**
 
 {{ $enquiry->message }}
 

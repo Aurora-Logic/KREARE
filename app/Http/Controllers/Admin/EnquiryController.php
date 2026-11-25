@@ -14,14 +14,16 @@ class EnquiryController extends Controller
     {
         $q = trim((string) $request->query('q'));
         $status = array_intersect(explode(',', (string) $request->query('status')), array_keys(Enquiry::STATUSES));
+        $kind = in_array($request->query('kind'), ['project', 'career'], true) ? $request->query('kind') : null;
 
         $rows = Enquiry::query()
             ->when($q !== '', function ($query) use ($q) {
                 $like = '%'.str_replace(['%', '_'], ['\%', '\_'], $q).'%';
-                $query->where(fn ($w) => $w->where('name', 'like', $like)->orWhere('email', 'like', $like)->orWhere('message', 'like', $like)
+                $query->where(fn ($w) => $w->where('name', 'like', $like)->orWhere('email', 'like', $like)->orWhere('message', 'like', $like)->orWhere('role', 'like', $like)
                     ->orWhere('id', ltrim($q, '#0') === '' ? -1 : (int) ltrim($q, '#0')));
             })
             ->when($status, fn ($query) => $query->whereIn('status', $status))
+            ->when($kind, fn ($query) => $query->where('kind', $kind))
             ->latest()->limit(500)->get();
 
         return response()->json(['data' => $rows->map(fn ($e) => self::toApi($e)), 'total' => $rows->count()]);
@@ -58,6 +60,9 @@ class EnquiryController extends Controller
             'phone' => $e->phone,
             'message' => $e->message,
             'status' => $e->status,
+            'kind' => $e->kind === 'career' ? 'career' : 'project',
+            'role' => $e->role,
+            'portfolioUrl' => $e->portfolio_url,
             'createdAt' => $e->created_at?->toIso8601String(),
             'signatureUrl' => $e->signature_path ? route('enquiries.signature', $e) : null,
         ];

@@ -21,7 +21,9 @@ class NewEnquiry extends Mailable
     {
         return new Envelope(
             replyTo: [new Address($this->enquiry->email, $this->enquiry->name)],
-            subject: "New enquiry #{$this->enquiry->reference} from {$this->enquiry->name}",
+            subject: $this->enquiry->isApplication()
+                ? "Application for {$this->enquiry->role} from {$this->enquiry->name}"
+                : "New enquiry #{$this->enquiry->reference} from {$this->enquiry->name}",
         );
     }
 

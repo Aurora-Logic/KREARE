@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { CheckCircleIcon, ChatCircleIcon, EyeSlashIcon, SparkleIcon, TrophyIcon } from '@phosphor-icons/react';
+import { BriefcaseIcon, CheckCircleIcon, ChatCircleIcon, EyeSlashIcon, SparkleIcon, TrophyIcon } from '@phosphor-icons/react';
 import type { EnquiryStatus } from '@/api/types';
 import { Badge, type Tone } from '@/ui/components/shared/tone-badge';
 
@@ -34,6 +34,15 @@ export function VisibleBadge({ visible }: { visible: boolean }) {
   ) : (
     <Badge tone="warning" icon={<EyeSlashIcon weight="fill" />}>
       Hidden
+    </Badge>
+  );
+}
+
+/** An application, with the role it is for. Information, not a call to act, so it is blue. */
+export function KindBadge({ role }: { role: string | null }) {
+  return (
+    <Badge tone="info" icon={<BriefcaseIcon weight="fill" />}>
+      {role ?? 'Application'}
     </Badge>
   );
 }

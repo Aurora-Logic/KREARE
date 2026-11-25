@@ -17,7 +17,7 @@ class NoticeController extends Controller
 
         return response()->json(Enquiry::query()->latest()->limit(10)->get()->map(fn (Enquiry $e) => [
             'id' => (string) $e->id,
-            'title' => "New enquiry from {$e->name}",
+            'title' => $e->isApplication() ? "{$e->name} applied: {$e->role}" : "New enquiry from {$e->name}",
             'body' => Str::limit($e->message, 90),
             'at' => $e->created_at->toIso8601String(),
             'read' => $readAt !== null && $e->created_at->lte($readAt),

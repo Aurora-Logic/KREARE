@@ -19,6 +19,7 @@ export function ImageField({
   error,
   aspect = 'aspect-video',
   fit = 'contain',
+  className,
 }: {
   label: string;
   value: string | null;
@@ -28,6 +29,7 @@ export function ImageField({
   /** The preview's shape, as the image is shown on the site. */
   aspect?: string;
   fit?: 'contain' | 'cover';
+  className?: string;
 }) {
   const id = useId();
   const input = useRef<HTMLInputElement>(null);
@@ -37,7 +39,7 @@ export function ImageField({
   const url = mediaUrl(value);
   const shown = uploadError ?? error;
   return (
-    <Field data-invalid={!!shown}>
+    <Field data-invalid={!!shown} className={className}>
       <FieldLabel htmlFor={id}>{label}</FieldLabel>
       <div className={cn('bg-preview-ground flex w-full max-w-sm items-center justify-center overflow-hidden rounded-md border', aspect)}>
         {url ? <img src={url} alt="" className={cn('size-full', fit === 'cover' ? 'object-cover' : 'object-contain p-3')} /> : <ImageIcon aria-hidden className="text-muted-foreground size-8" />}

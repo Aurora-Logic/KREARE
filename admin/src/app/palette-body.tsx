@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowSquareOutIcon, BrowserIcon, ImagesIcon, ListNumbersIcon, MoonIcon, PlusIcon, QuestionIcon, SparkleIcon, StorefrontIcon, SunIcon, TrayIcon } from '@phosphor-icons/react';
+import { ArrowSquareOutIcon, BriefcaseIcon, BrowserIcon, ImagesIcon, ListNumbersIcon, MoonIcon, PlusIcon, QuestionIcon, SparkleIcon, StorefrontIcon, SunIcon, TrayIcon } from '@phosphor-icons/react';
 import { useNavigate } from 'react-router';
 import { useSearch } from '@/api/queries';
 import { hasPermission, useSession } from '@/lib/session';
@@ -12,7 +12,7 @@ import { ALL_ITEMS } from './nav';
 // with no animation: it is used many times a day, and motion there reads as
 // lag between the key and the result.
 
-const KIND_ICON = { section: BrowserIcon, enquiry: TrayIcon, services: SparkleIcon, disciplines: ListNumbersIcon, clients: StorefrontIcon, talent: ImagesIcon, faqs: QuestionIcon };
+const KIND_ICON = { section: BrowserIcon, enquiry: TrayIcon, services: SparkleIcon, disciplines: ListNumbersIcon, clients: StorefrontIcon, talent: ImagesIcon, faqs: QuestionIcon, openings: BriefcaseIcon };
 
 export default function PaletteBody() {
   const setOpen = useUi((s) => s.setPalette);

@@ -3,7 +3,7 @@ import { createBrowserRouter, createRoutesFromElements, Navigate, Outlet, Route,
 import { ApiError, whenUnauthorised } from '@/api/client';
 import { api } from '@/api/endpoints';
 import { queryClient } from '@/api/queries';
-import { ClientsPage, DisciplinesPage, EnquiriesPage, EnquiryPage, FaqsPage, HomePage, SectionPage, SectionsPage, SeoPage, ServicesPage, SettingsPage, SignInPage, TalentPage } from '@/app/routes';
+import { CareersPage, ClientsPage, DisciplinesPage, EnquiriesPage, EnquiryPage, FaqsPage, HomePage, SectionPage, SectionsPage, SeoPage, ServicesPage, SettingsPage, SignInPage, TalentPage } from '@/app/routes';
 import { AppShell } from '@/app/shell';
 import { useSession } from '@/lib/session';
 import { NotFound } from '@/ui/components/shared/not-found';
@@ -69,6 +69,7 @@ const router = createBrowserRouter(
         <Route path="clients" element={<ClientsPage />} />
         <Route path="talent" element={<TalentPage />} />
         <Route path="faqs" element={<FaqsPage />} />
+        <Route path="careers" element={<CareersPage />} />
         <Route path="seo" element={<SeoPage />} />
         <Route path="settings" element={<SettingsPage />} />
         <Route path="*" element={<NotFound home="Back to Home" />} />

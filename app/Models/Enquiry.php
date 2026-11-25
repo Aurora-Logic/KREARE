@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Storage;
 
-#[Fillable(['name', 'email', 'phone', 'company', 'message', 'signature_path', 'status', 'ip', 'user_agent'])]
+#[Fillable(['name', 'email', 'phone', 'company', 'message', 'signature_path', 'status', 'ip', 'user_agent', 'kind', 'opening_id', 'role', 'portfolio_url'])]
 class Enquiry extends Model
 {
     public const STATUSES = [
@@ -29,6 +29,11 @@ class Enquiry extends Model
                 Storage::disk('local')->delete($enquiry->signature_path);
             }
         });
+    }
+
+    public function isApplication(): bool
+    {
+        return $this->kind === 'career';
     }
 
     /** The "Project No." the visitor sees on the signed card. */

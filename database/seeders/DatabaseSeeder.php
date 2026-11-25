@@ -9,7 +9,7 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        $this->call(ContentSeeder::class);
+        $this->call([ContentSeeder::class, OpeningSeeder::class]);
 
         // No hard-coded credentials: the first admin comes from the environment,
         // or from `php artisan make:filament-user` when these are unset.

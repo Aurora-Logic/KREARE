@@ -25,7 +25,7 @@ export const api = {
   getSeo: () => request<Seo>('GET', '/seo'),
   updateSeo: (body: Partial<Seo>) => request<Seo>('PATCH', '/seo', { body }),
 
-  listEnquiries: (f: EnquiryFilters = {}) => request<Page<Enquiry>>('GET', '/enquiries', { query: { q: f.q, status: f.status?.join(',') } }),
+  listEnquiries: (f: EnquiryFilters = {}) => request<Page<Enquiry>>('GET', '/enquiries', { query: { q: f.q, status: f.status?.join(','), kind: f.kind } }),
   getEnquiry: (id: string) => request<Enquiry>('GET', `/enquiries/${id}`),
   setEnquiryStatus: (id: string, status: EnquiryStatus) => request<Enquiry>('PATCH', `/enquiries/${id}`, { body: { status } }),
   deleteEnquiry: (id: string) => request<null>('DELETE', `/enquiries/${id}`),

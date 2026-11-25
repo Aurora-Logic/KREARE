@@ -47,6 +47,7 @@ export const DisciplinesPage = page(() => import('@/pages/collections'), 'Discip
 export const ClientsPage = page(() => import('@/pages/collections'), 'ClientsPage');
 export const TalentPage = page(() => import('@/pages/collections'), 'TalentPage');
 export const FaqsPage = page(() => import('@/pages/collections'), 'FaqsPage');
+export const CareersPage = page(() => import('@/pages/collections'), 'CareersPage');
 export const SeoPage = page(() => import('@/pages/seo-page'), 'SeoPage');
 export const SettingsPage = page(() => import('@/pages/settings-page'), 'SettingsPage');
 
@@ -60,6 +61,7 @@ const BY_PATH: Record<string, LazyPage[]> = {
   '/clients': [ClientsPage],
   '/talent': [TalentPage],
   '/faqs': [FaqsPage],
+  '/careers': [CareersPage],
   '/seo': [SeoPage],
   '/settings': [SettingsPage],
 };

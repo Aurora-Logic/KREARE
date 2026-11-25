@@ -6,9 +6,11 @@ use App\Content\MediaPath;
 use App\Models\Client;
 use App\Models\Discipline;
 use App\Models\Faq;
+use App\Models\Opening;
 use App\Models\Service;
 use App\Models\TalentPhoto;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Validation\Rule;
 
 /**
  * The lists the admin edits row by row: how each is named, validated and
@@ -60,6 +62,19 @@ final class Collections
                     'image' => ['required', 'string', 'max:255', new MediaPath],
                     'alt' => ['required', 'string', 'max:160'],
                     'row' => ['required', 'integer', 'in:1,2'],
+                ],
+            ],
+            'openings' => [
+                'model' => Opening::class,
+                'label' => 'Role',
+                'fields' => ['title', 'team', 'type', 'location', 'summary', 'description'],
+                'rules' => [
+                    'title' => ['required', 'string', 'max:80'],
+                    'team' => ['nullable', 'string', 'max:40'],
+                    'type' => ['required', Rule::in(array_keys(Opening::TYPES))],
+                    'location' => ['required', 'string', 'max:80'],
+                    'summary' => ['required', 'string', 'max:200'],
+                    'description' => ['required', 'string', 'max:4000'],
                 ],
             ],
             'faqs' => [

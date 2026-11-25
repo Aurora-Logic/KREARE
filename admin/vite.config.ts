@@ -29,7 +29,10 @@ export default defineConfig(({ mode }) => ({
   // Laravel serves the built panel at /admin and answers its API on the same
   // origin, so the session cookie is first-party. In development the dev
   // server passes those paths through to Laravel (LARAVEL_URL).
-  base: '/admin/',
+  // The built files live at /admin-app/, not /admin/: a real folder named
+  // like the route made PHP's server treat /admin/enquiries as a script in
+  // that folder, and Laravel then routed it as /enquiries.
+  base: '/admin-app/',
   server: {
     port: 5400,
     strictPort: true,
@@ -37,7 +40,7 @@ export default defineConfig(({ mode }) => ({
     proxy: Object.fromEntries(['/api', '/sanctum', '/storage', '/img', '/enquiry-signatures'].map((p) => [p, { target: process.env.LARAVEL_URL ?? 'http://127.0.0.1:8123', changeOrigin: false }])),
   },
   build: {
-    outDir: '../public/admin',
+    outDir: '../public/admin-app',
     emptyOutDir: true,
     rolldownOptions: {
       output: {

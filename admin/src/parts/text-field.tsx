@@ -2,6 +2,7 @@ import { useId } from 'react';
 import { Field, FieldDescription, FieldError, FieldLabel } from '@/ui/components/ui/field';
 import { Input } from '@/ui/components/ui/input';
 import { Textarea } from '@/ui/components/ui/textarea';
+import { WIDE } from '@/ui/components/shared/layout';
 import { cn } from '@/ui/lib/utils';
 
 /**
@@ -39,7 +40,7 @@ export function TextField({
   const over = recommended !== undefined && length > recommended;
   const props = { id, value, maxLength: max, 'aria-invalid': !!error, 'aria-describedby': `${id}-meta`, onChange: (e: { target: { value: string } }) => onChange(e.target.value) };
   return (
-    <Field data-invalid={!!error} className={className}>
+    <Field data-invalid={!!error} className={cn(multiline && WIDE, className)}>
       <FieldLabel htmlFor={id}>
         {label}
         {required ? null : <span className="text-muted-foreground font-normal">(optional)</span>}

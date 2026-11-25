@@ -6,4 +6,8 @@
 export const BRAND = {
   name: 'KREARE Admin',
   slug: 'kreare-admin',
+  /** One line under the name on the sign-in page's brand half. */
+  tagline: 'CREATED BY HUMANS.',
+  /** A picture for the sign-in page's brand half, from this site's own origin; null draws the mark on a quiet panel. */
+  art: '/img/og.jpg' as string | null,
 };

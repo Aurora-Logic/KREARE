@@ -14,7 +14,7 @@ import { BlockSkeleton, ErrorState } from '@/ui/components/shared/states';
 import { Button } from '@/ui/components/ui/button';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuTrigger } from '@/ui/components/ui/dropdown-menu';
 import { exact, relative } from '@/ui/lib/format';
-import { ENQUIRY_STATUS, EnquiryStatusBadge } from './status';
+import { ENQUIRY_STATUS, EnquiryStatusBadge, KindBadge } from './status';
 
 // One enquiry: who, what they are making, how to reach them, and the
 // signature they drew. Replying happens in the mail app; the status here is
@@ -43,15 +43,21 @@ export function EnquiryPage() {
     );
   }
 
-  const subject = encodeURIComponent(`Re: Project No. ${e.reference} with KREARE`);
+  const career = e.kind === 'career';
+  const subject = encodeURIComponent(career ? `Re: your application for ${e.role ?? 'KREARE'}` : `Re: Project No. ${e.reference} with KREARE`);
   return (
     <>
       <RecordHeader
         title={e.name}
-        badges={<EnquiryStatusBadge status={e.status} />}
+        badges={
+          <>
+            <EnquiryStatusBadge status={e.status} />
+            {career ? <KindBadge role={e.role} /> : null}
+          </>
+        }
         meta={
           <p>
-            <span className="font-mono">#{e.reference}</span> · Signed <time dateTime={e.createdAt} title={exact(e.createdAt)}>{relative(e.createdAt)}</time> · {e.email}
+            <span className="font-mono">#{e.reference}</span> · {career ? 'Applied' : 'Signed'} <time dateTime={e.createdAt} title={exact(e.createdAt)}>{relative(e.createdAt)}</time> · {e.email}
           </p>
         }
         actions={
@@ -83,22 +89,25 @@ export function EnquiryPage() {
         }
       />
       <div className="grid gap-5 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
-        <Panel id="enquiry-message" title="What they’re making" bodyClassName="p-4">
+        <Panel id="enquiry-message" title={career ? 'About them' : 'What they’re making'} bodyClassName="p-4">
           <p className="text-[13px] whitespace-pre-line">{e.message}</p>
         </Panel>
         <div className="flex flex-col gap-5">
           <Panel id="enquiry-contact" title="How to reach them" bodyClassName="p-4">
             <Facts
               items={[
-                { label: 'Email', value: <a className="text-primary underline-offset-4 hover:underline" href={`mailto:${e.email}`}>{e.email}</a>, wide: true },
-                { label: 'Phone', value: e.phone ? <a className="text-primary underline-offset-4 hover:underline" href={`tel:${e.phone.replace(/[^\d+]/g, '')}`}>{e.phone}</a> : '—', wide: true },
+                { label: 'Email', value: <a className="text-primary inline-flex min-h-7 items-center underline underline-offset-4" href={`mailto:${e.email}`}>{e.email}</a>, wide: true },
+                { label: 'Phone', value: e.phone ? <a className="text-primary inline-flex min-h-7 items-center underline underline-offset-4" href={`tel:${e.phone.replace(/[^\d+]/g, '')}`}>{e.phone}</a> : '—', wide: true },
+                ...(career ? [{ label: 'Their work', value: e.portfolioUrl ? <a className="text-primary inline-flex min-h-7 items-center underline underline-offset-4 [overflow-wrap:anywhere]" href={e.portfolioUrl} target="_blank" rel="noopener noreferrer">{e.portfolioUrl}</a> : '—', wide: true }] : []),
                 { label: 'Received', value: <time dateTime={e.createdAt}>{exact(e.createdAt)}</time>, wide: true },
               ]}
             />
           </Panel>
-          <Panel id="enquiry-signature" title="Signature" bodyClassName="p-4">
-            {e.signatureUrl ? <img src={e.signatureUrl} alt={`Signature drawn by ${e.name}`} className="w-full rounded-md border" /> : <p className="text-muted-foreground text-[13px]">Sent without a signature.</p>}
-          </Panel>
+          {career ? null : (
+            <Panel id="enquiry-signature" title="Signature" bodyClassName="p-4">
+              {e.signatureUrl ? <img src={e.signatureUrl} alt={`Signature drawn by ${e.name}`} className="w-full rounded-md border" /> : <p className="text-muted-foreground text-[13px]">Sent without a signature.</p>}
+            </Panel>
+          )}
         </div>
       </div>
       <ConfirmDialog

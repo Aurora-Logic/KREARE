@@ -1,5 +1,5 @@
 import type { Icon } from '@phosphor-icons/react';
-import { BrowserIcon, GearSixIcon, GlobeSimpleIcon, HouseIcon, ImagesIcon, ListNumbersIcon, QuestionIcon, SparkleIcon, StorefrontIcon, TrayIcon } from '@phosphor-icons/react';
+import { BriefcaseIcon, BrowserIcon, GearSixIcon, GlobeSimpleIcon, HouseIcon, ImagesIcon, ListNumbersIcon, QuestionIcon, SparkleIcon, StorefrontIcon, TrayIcon } from '@phosphor-icons/react';
 
 // Every screen of the panel, once: the sidebar, the phone bar, the command
 // palette, the breadcrumb, the tab's title and the keyboard's "g then …"
@@ -40,6 +40,7 @@ export const NAV: NavGroup[] = [
       { path: '/clients', label: 'Clients', icon: StorefrontIcon, jump: 'c', keywords: 'logos brands worked with' },
       { path: '/talent', label: 'Talent photos', icon: ImagesIcon, jump: 't', keywords: 'reel pictures images gallery' },
       { path: '/faqs', label: 'FAQ', icon: QuestionIcon, jump: 'f', keywords: 'questions answers honest' },
+      { path: '/careers', label: 'Careers', icon: BriefcaseIcon, jump: 'r', keywords: 'jobs roles hiring openings vacancies' },
       { path: '/seo', label: 'Search and sharing', icon: GlobeSimpleIcon, jump: 'e', keywords: 'seo google meta title description share image favicon index robots sitemap' },
     ],
   },

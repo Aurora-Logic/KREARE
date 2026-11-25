@@ -487,3 +487,25 @@ footer{position:relative;overflow:hidden;background:var(--black)}
 @media (max-width:560px){.ef{grid-template-columns:1fr}.pad.sent{min-height:640px}}
 .brands a{display:block;height:100%}
 .thanks .ty{font-size:48px;line-height:1}
+
+/* ---------- careers page ---------- */
+.careers-hero{padding-top:clamp(150px,16vw,220px);overflow:hidden}
+.careers-hero h1{margin-top:20px;max-width:1150px}
+.careers-lead{max-width:620px;font-size:19px;opacity:.8;margin-top:28px}
+.careers-cta{display:flex;align-items:center;gap:28px;flex-wrap:wrap;margin-top:36px}
+.roles button{align-items:flex-start}
+.role-t{display:block}
+.role-t small{display:block;margin-top:8px;font-size:11px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--red)}
+.roles .a .role-sum{font-weight:700;opacity:1;padding-bottom:12px}
+.role-apply{margin:0 0 30px}
+.roles-empty{max-width:640px;border-top:2px solid var(--red);padding-top:24px}
+.roles-empty p{margin-top:10px;font-size:18px;opacity:.75}
+.roles-empty .h2{opacity:1;margin-top:0}
+.roles-empty .pill{margin-top:24px}
+.apply-card{position:relative;border-radius:22px;background:var(--red);color:var(--white);padding:28px;box-shadow:0 40px 80px rgba(0,0,0,.5)}
+.apply-card .ef-bot .note{font-size:22px;opacity:.85}
+.ef select{width:100%;background:transparent;border:0;border-bottom:1px solid rgba(255,255,255,.45);color:var(--white);font:inherit;font-size:16px;padding:6px 18px 6px 0;border-radius:0;outline:none;appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--white) 50%),linear-gradient(135deg,var(--white) 50%,transparent 50%);background-position:calc(100% - 10px) 55%,calc(100% - 5px) 55%;background-size:5px 5px;background-repeat:no-repeat}
+.ef select:focus{border-bottom-color:var(--white)}
+.ef select option{color:var(--black)}
+.apply-card.thanked .ef{display:none}
+.apply-card.thanked .thanks{display:flex;min-height:320px}

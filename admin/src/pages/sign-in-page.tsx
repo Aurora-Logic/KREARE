@@ -30,49 +30,70 @@ export function SignInPage() {
   const next = safeNext(params.get('next'));
   if (session) return <Navigate to={next} replace />;
   const passwordError = fieldError(error, 'password');
+  // Two halves, as shadcn's login: the form on one, the brand on the other.
+  // Below a laptop the brand half is dropped and the form has the screen.
   return (
-    <main className="bg-background flex min-h-svh items-center justify-center p-4">
-      <form
-        className="bg-card flex w-full max-w-sm flex-col gap-5 rounded-md border p-6"
-        noValidate
-        onSubmit={(e) => {
-          e.preventDefault();
-          if (pending) return;
-          setPending(true);
-          setError(null);
-          api.signIn({ email, password }).then(
-            (s) => {
-              start(s);
-              void navigate(next, { replace: true });
-            },
-            (err: unknown) => {
-              setError(err);
-              setPending(false);
-            },
-          );
-        }}
-      >
+    <main className="bg-background grid min-h-svh lg:grid-cols-2">
+      <div className="flex flex-col gap-6 p-6 md:p-10">
         <div className="flex items-center gap-2.5">
           <BrandMark />
-          <h1 className="text-base font-semibold">Sign in to {BRAND.name}</h1>
+          <span className="text-[13px] font-semibold">{BRAND.name}</span>
         </div>
-        {ended === 'expired' ? <p className="bg-surface-yellow text-warning rounded-md px-3 py-2 text-[13px]">You were signed out after a while away. Sign in to carry on where you were.</p> : null}
-        <Field>
-          <FieldLabel htmlFor="email">Email</FieldLabel>
-          <Input id="email" type="email" inputMode="email" autoComplete="username" spellCheck={false} value={email} onChange={(e) => setEmail(e.target.value)} autoFocus />
-        </Field>
-        <Field data-invalid={!!passwordError}>
-          <FieldLabel htmlFor="password">Password</FieldLabel>
-          <Input id="password" type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} aria-invalid={!!passwordError} />
-          <FieldError>{passwordError}</FieldError>
-        </Field>
-        <div aria-live="assertive" className="empty:hidden">
-          {error && !passwordError ? <p className="text-destructive text-[13px]">{errorMessage(error)}</p> : null}
+        <div className="flex flex-1 items-center justify-center">
+          <form
+            className="flex w-full max-w-sm flex-col gap-5"
+            noValidate
+            onSubmit={(e) => {
+              e.preventDefault();
+              if (pending) return;
+              setPending(true);
+              setError(null);
+              api.signIn({ email, password }).then(
+                (s) => {
+                  start(s);
+                  void navigate(next, { replace: true });
+                },
+                (err: unknown) => {
+                  setError(err);
+                  setPending(false);
+                },
+              );
+            }}
+          >
+            <div className="flex flex-col gap-1">
+              <h1 className="text-xl font-semibold">Sign in</h1>
+              <p className="text-muted-foreground text-[13px]">Enter your email and password to open {BRAND.name}.</p>
+            </div>
+            {ended === 'expired' ? <p className="bg-surface-yellow text-warning rounded-md px-3 py-2 text-[13px]">You were signed out after a while away. Sign in to carry on where you were.</p> : null}
+            <Field>
+              <FieldLabel htmlFor="email">Email</FieldLabel>
+              <Input id="email" type="email" inputMode="email" autoComplete="username" spellCheck={false} value={email} onChange={(e) => setEmail(e.target.value)} autoFocus />
+            </Field>
+            <Field data-invalid={!!passwordError}>
+              <FieldLabel htmlFor="password">Password</FieldLabel>
+              <Input id="password" type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} aria-invalid={!!passwordError} />
+              <FieldError>{passwordError}</FieldError>
+            </Field>
+            <div aria-live="assertive" className="empty:hidden">
+              {error && !passwordError ? <p className="text-destructive text-[13px]">{errorMessage(error)}</p> : null}
+            </div>
+            <Button type="submit" size="lg" disabled={pending}>
+              {pending ? 'Signing in…' : 'Sign in'}
+            </Button>
+          </form>
         </div>
-        <Button type="submit" size="lg" disabled={pending}>
-          {pending ? 'Signing in…' : 'Sign in'}
-        </Button>
-      </form>
+      </div>
+      <aside aria-hidden className="bg-muted relative hidden overflow-hidden lg:block">
+        {BRAND.art ? (
+          <img src={BRAND.art} alt="" className="absolute inset-0 size-full object-cover" />
+        ) : (
+          <div className="flex size-full flex-col justify-end gap-3 p-10">
+            <BrandMark className="size-12" />
+            <p className="text-sm font-semibold">{BRAND.name}</p>
+            {BRAND.tagline ? <p className="text-muted-foreground text-[13px]">{BRAND.tagline}</p> : null}
+          </div>
+        )}
+      </aside>
     </main>
   );
 }
