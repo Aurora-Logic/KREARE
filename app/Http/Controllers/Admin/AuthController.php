@@ -3,62 +3,64 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Str;
-use Illuminate\Validation\ValidationException;
+use Inertia\Inertia;
 
 class AuthController extends Controller
 {
-    public function session(Request $request): JsonResponse
+    public function showLogin()
     {
-        return response()->json(self::describe($request));
+        if (Auth::check()) {
+            return redirect()->route('admin.dashboard');
+        }
+        return Inertia::render('Auth/Login');
     }
 
-    public function signIn(Request $request): JsonResponse
+    public function login(Request $request)
     {
-        $data = $request->validate(
-            ['email' => ['required', 'email'], 'password' => ['required', 'string']],
-            ['email.required' => 'Enter your email.', 'email.email' => 'That doesn’t look like an email.', 'password.required' => 'Enter your password.'],
-        );
+        $credentials = $request->validate([
+            'email' => 'required|email|max:255',
+            'password' => 'required|string',
+        ]);
 
-        // Per address and per connection, so guessing one account's password
-        // is slow without letting anyone lock a colleague out from elsewhere.
-        $key = 'admin-sign-in:'.Str::lower($data['email']).'|'.$request->ip();
-        if (RateLimiter::tooManyAttempts($key, 5)) {
-            throw ValidationException::withMessages(['password' => 'Too many tries. Wait '.RateLimiter::availableIn($key).' seconds and try again.']);
+        $throttleKey = Str::lower($request->input('email')) . '|' . $request->ip();
+
+        if (RateLimiter::tooManyAttempts($throttleKey, 5)) {
+            $seconds = RateLimiter::availableIn($throttleKey);
+            return back()->withErrors([
+                'email' => "Too many login attempts. Please try again in {$seconds} seconds.",
+            ]);
         }
 
-        if (! Auth::guard('web')->attempt($data, remember: true)) {
-            RateLimiter::hit($key, 60);
-            throw ValidationException::withMessages(['password' => 'That email and password don’t match.']);
+        if (Auth::attempt($credentials, $request->boolean('remember'))) {
+            // Block deactivated users
+            if (!Auth::user()->is_active) {
+                Auth::logout();
+                return back()->withErrors([
+                    'email' => 'Your account has been deactivated. Please contact an administrator.',
+                ]);
+            }
+
+            RateLimiter::clear($throttleKey);
+            $request->session()->regenerate();
+            return redirect()->intended('/admin');
         }
 
-        RateLimiter::clear($key);
-        $request->session()->regenerate();
+        RateLimiter::hit($throttleKey, 60);
 
-        return response()->json(self::describe($request));
+        return back()->withErrors([
+            'email' => 'The provided credentials do not match our records.',
+        ]);
     }
 
-    public function signOut(Request $request): JsonResponse
+    public function logout(Request $request)
     {
-        Auth::guard('web')->logout();
+        Auth::logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();
-
-        return response()->json(null);
-    }
-
-    /** Every account is an admin: there is no public sign-up, accounts are made by the seeder or by hand. */
-    private static function describe(Request $request): array
-    {
-        $user = $request->user();
-
-        return [
-            'member' => ['name' => $user->name, 'email' => $user->email, 'roleName' => 'Admin'],
-            'permissions' => ['*'],
-        ];
+        return redirect('/admin/login');
     }
 }

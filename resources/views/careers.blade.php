@@ -70,7 +70,7 @@
         <p class="lead rv d1">{{ $x['formLead'] }}</p>
       </div>
       <div @class(['apply-card', 'rv', 'd1', 'thanked' => $applied]) id="applyCard">
-        <form class="ef" id="af" method="post" action="{{ route('careers.apply') }}" novalidate>
+        <form class="ef" id="af" method="post" action="{{ \App\Content\Site::formUrl('apply') }}" novalidate>
           @csrf
           <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
           <div class="full">

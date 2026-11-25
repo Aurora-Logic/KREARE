@@ -5,82 +5,88 @@ namespace App\Http\Controllers\Admin;
 use App\Content\Sections;
 use App\Http\Controllers\Controller;
 use App\Models\PageSection;
-use Illuminate\Http\JsonResponse;
+use App\Traits\Auditable;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Validator;
+use Inertia\Inertia;
+use Inertia\Response;
 
+/**
+ * The home page and careers page, section by section. Each section's form
+ * is drawn from the same schema that validates it and renders the page
+ * (App\Content\Sections), so the three never drift apart.
+ */
 class SectionController extends Controller
 {
-    public function index(): JsonResponse
+    use Auditable;
+
+    public function index(): Response
     {
         $resolved = PageSection::resolved();
         $numbers = Sections::numbers(array_map(fn ($s) => $s['visible'], $resolved));
         $rows = PageSection::query()->get()->keyBy('key');
 
-        return response()->json(array_values(array_map(
-            fn (string $key) => $this->summary($key, $resolved[$key]['visible'], $numbers, $rows[$key] ?? null),
-            array_keys(Sections::all()),
-        )));
+        return Inertia::render('Admin/Sections/Index', [
+            'sections' => array_values(array_map(
+                fn (string $key) => $this->summary($key, $resolved[$key]['visible'], $numbers, $rows[$key] ?? null),
+                array_keys(Sections::all()),
+            )),
+        ]);
     }
 
-    public function show(string $key): JsonResponse
-    {
-        return response()->json($this->full($key));
-    }
-
-    /**
-     * Saves only the fields sent (the admin sends what changed), checked
-     * against the section's schema, so a refusal names the field.
-     */
-    public function update(Request $request, string $key): JsonResponse
-    {
-        $section = Sections::get($key) ?? abort(404, 'There is no such section.');
-        $names = array_column($section['fields'], 'name');
-        $payload = Arr::only($request->all(), [...$names, 'visible']);
-
-        $rules = array_filter(
-            Sections::rules($key),
-            fn (string $path) => array_key_exists(explode('.', $path)[0], $payload),
-            ARRAY_FILTER_USE_KEY,
-        );
-        if (array_key_exists('visible', $payload)) {
-            $rules['visible'] = ['boolean', function ($attr, $value, $fail) use ($section) {
-                if (! $value && ! $section['hideable']) {
-                    $fail('This section is part of every page and can’t be hidden.');
-                }
-            }];
-        }
-        $data = Validator::make($payload, $rules)->validate();
-
-        $row = PageSection::query()->firstOrNew(['key' => $key]);
-        $content = Sections::merge($key, $row->content);
-        foreach (Arr::except($data, 'visible') as $field => $value) {
-            // Lists come back from the form as they are drawn; keep their order, drop gaps.
-            $content[$field] = is_array($value) ? array_values($value) : $value;
-        }
-        $row->content = $content;
-        if (array_key_exists('visible', $data)) {
-            $row->is_visible = (bool) $data['visible'];
-        }
-        $row->save();
-
-        return response()->json($this->full($key));
-    }
-
-    /** @return array<string, mixed> */
-    private function full(string $key): array
+    public function edit(string $key): Response
     {
         $section = Sections::get($key) ?? abort(404, 'There is no such section.');
         $resolved = PageSection::resolved();
         $numbers = Sections::numbers(array_map(fn ($s) => $s['visible'], $resolved));
-        $row = PageSection::query()->find($key);
 
-        return $this->summary($key, $resolved[$key]['visible'], $numbers, $row) + [
-            'fields' => array_map(fn ($f) => Arr::except($f, ['default']), $section['fields']),
-            'content' => $resolved[$key]['content'],
-            'defaults' => Sections::defaults($key),
-        ];
+        return Inertia::render('Admin/Sections/Edit', [
+            'section' => $this->summary($key, $resolved[$key]['visible'], $numbers, PageSection::query()->find($key)) + [
+                'fields' => array_map(fn ($f) => Arr::except($f, ['default']), $section['fields']),
+                'content' => $resolved[$key]['content'],
+                'defaults' => Sections::defaults($key),
+            ],
+        ]);
+    }
+
+    /** Saves the fields sent, checked against the section's schema; a refusal names the field (cards.0.title). */
+    public function update(Request $request, string $key): RedirectResponse
+    {
+        $section = Sections::get($key) ?? abort(404, 'There is no such section.');
+        $payload = Arr::only($request->all(), array_column($section['fields'], 'name'));
+        $rules = array_filter(Sections::rules($key), fn (string $path) => array_key_exists(explode('.', $path)[0], $payload), ARRAY_FILTER_USE_KEY);
+        $data = Validator::make($payload, $rules)->validate();
+
+        $row = PageSection::query()->firstOrNew(['key' => $key]);
+        $content = Sections::merge($key, $row->content);
+        foreach ($data as $field => $value) {
+            // Lists come back as they were drawn; keep their order, drop gaps.
+            $content[$field] = is_array($value) ? array_values($value) : $value;
+        }
+        $before = $row->content;
+        $row->content = $content;
+        $row->save();
+        $this->audit('updated', $row, ['section' => $key, 'fields' => array_keys(array_diff_assoc(array_map('json_encode', $content), array_map('json_encode', $before ?? [])))]);
+
+        return back()->with('success', 'Saved. The website shows it now.');
+    }
+
+    public function visibility(Request $request, string $key): RedirectResponse
+    {
+        $section = Sections::get($key) ?? abort(404, 'There is no such section.');
+        $data = $request->validate(['visible' => ['required', 'boolean']]);
+        if (! $data['visible'] && ! $section['hideable']) {
+            return back()->with('error', 'This section is part of every page and can’t be hidden.');
+        }
+
+        $row = PageSection::query()->firstOrNew(['key' => $key]);
+        $row->is_visible = (bool) $data['visible'];
+        $row->save();
+        $this->audit($data['visible'] ? 'shown' : 'hidden', $row, ['section' => $key]);
+
+        return back()->with('success', $data['visible'] ? "{$section['label']} is back on the page." : "{$section['label']} is hidden from the page.");
     }
 
     /** @return array<string, mixed> */
@@ -99,11 +105,10 @@ class SectionController extends Controller
             'key' => $key,
             'label' => $section['label'],
             'description' => $section['description'],
-            'anchor' => $section['anchor'],
+            'href' => ($section['page'] ?? 'home') === 'careers' ? '/careers' : ($section['anchor'] ? '/#'.$section['anchor'] : '/'),
             'number' => $number,
             'visible' => $visible,
             'hideable' => $section['hideable'],
-            'edited' => $row?->content !== null,
             'updatedAt' => $row?->updated_at?->toIso8601String(),
         ];
     }

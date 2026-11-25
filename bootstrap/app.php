@@ -1,10 +1,12 @@
 <?php
 
-use App\Admin\ApiError;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Route;
+use Inertia\Inertia;
+use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -12,14 +14,32 @@ return Application::configure(basePath: dirname(__DIR__))
         api: __DIR__.'/../routes/api.php',
         commands: __DIR__.'/../routes/console.php',
         health: '/up',
+        then: function () {
+            Route::middleware(['web', \App\Http\Middleware\HandleInertiaRequests::class])
+                ->prefix('admin')
+                ->group(base_path('routes/admin.php'));
+        },
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        $middleware->statefulApi();
+        $middleware->redirectGuestsTo('/admin/login');
+        $middleware->append(\App\Http\Middleware\SecurityHeaders::class);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
-        $exceptions->shouldRenderJsonWhen(
-            fn (Request $request) => $request->is('api/*') || $request->expectsJson(),
-        );
-        // The admin reads one error shape; reporting still happens as usual.
-        $exceptions->render(fn (Throwable $e, Request $request) => $request->is('api/admin/*') ? ApiError::from($e) : null);
+        $exceptions->respond(function ($response, $exception, Request $request) {
+            $status = $response->getStatusCode();
+
+            if (in_array($status, [403, 404, 419, 429, 500, 503]) && str_starts_with($request->path(), 'admin')) {
+                $props = ['status' => $status];
+
+                if ($status === 429 && $exception instanceof HttpExceptionInterface) {
+                    $props['retryAfter'] = (int) ($exception->getHeaders()['Retry-After'] ?? 60);
+                }
+
+                return Inertia::render('Error', $props)
+                    ->toResponse($request)
+                    ->setStatusCode($status);
+            }
+
+            return $response;
+        });
     })->create();

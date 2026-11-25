@@ -82,6 +82,8 @@ const af = $('#af'), card = $('#applyCard'), ferr = $('#aferr'), send = $('#afse
 const errs = (o) => $$('#af .err').forEach((s) => (s.textContent = (o[s.dataset.for] || [])[0] || ''));
 af.addEventListener('submit', async (e) => {
   e.preventDefault(); errs({}); ferr.textContent = '';
+  // The static copy of the site before its server is live has nowhere to send this.
+  if (!af.getAttribute('action')) { ferr.textContent = 'Applications open here soon. Until then, email us; the address is in the footer.'; return; }
   send.disabled = true; const label = send.textContent; send.textContent = 'Sending…';
   try {
     const r = await fetch(af.action, { method: 'POST', body: new FormData(af), headers: { Accept: 'application/json' }, credentials: 'same-origin' });

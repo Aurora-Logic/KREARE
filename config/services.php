@@ -35,4 +35,12 @@ return [
         ],
     ],
 
+    // Publishing the static website (php artisan site:publish).
+    'vercel' => [
+        'token' => env('VERCEL_TOKEN'),
+        'project' => env('VERCEL_PROJECT', 'kreare-website'),
+        'team' => env('VERCEL_TEAM_ID'),
+        'site_url' => env('SITE_URL'),
+    ],
+
 ];

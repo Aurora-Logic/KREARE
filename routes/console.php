@@ -9,3 +9,5 @@ Artisan::command('inspire', function () {
 })->purpose('Display an inspiring quote');
 
 Schedule::command('media:prune')->daily();
+// The static website re-publishes itself a little after the last edit.
+Schedule::command('site:publish --if-changed')->everyMinute()->withoutOverlapping();

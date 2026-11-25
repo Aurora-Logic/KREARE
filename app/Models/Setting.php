@@ -52,6 +52,22 @@ class Setting extends Model
         return static::allValues()[$key] ?? null;
     }
 
+    /**
+     * Content saved: the static website is now behind. Written straight to
+     * the table (no model events), so marking a change is never a change.
+     */
+    public static function markChanged(): void
+    {
+        static::query()->getConnection()->table('settings')->updateOrInsert(['key' => 'content_changed_at'], ['value' => now()->toIso8601String(), 'updated_at' => now()]);
+        Cache::forget('settings');
+    }
+
+    public static function markPublished(): void
+    {
+        static::query()->getConnection()->table('settings')->updateOrInsert(['key' => 'published_at'], ['value' => now()->toIso8601String(), 'updated_at' => now()]);
+        Cache::forget('settings');
+    }
+
     /** @param array<string, ?string> $values */
     public static function put(array $values): void
     {

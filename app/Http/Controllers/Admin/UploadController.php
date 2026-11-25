@@ -10,8 +10,9 @@ use Illuminate\Http\Request;
 class UploadController extends Controller
 {
     /**
-     * An image for any field. SVG is refused: it can carry script, and these
-     * files are served from the site's own address.
+     * An image for any field, answered as JSON for the form to hold until it
+     * is saved. SVG is refused: it can carry script, and these files are
+     * served from the site's own address.
      */
     public function store(Request $request): JsonResponse
     {

@@ -24,7 +24,7 @@
         <div class="done" id="done">
           <p class="hi">{{ $x['welcome'] }}</p>
           <p class="hi-sub">{{ $x['welcomeSub'] }}</p>
-          <form class="ef" id="ef" method="post" action="{{ route('enquiries.store') }}" novalidate>
+          <form class="ef" id="ef" method="post" action="{{ \App\Content\Site::formUrl('enquiry') }}" novalidate>
             @csrf
             <input type="hidden" name="signature" id="sigdata">
             <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>

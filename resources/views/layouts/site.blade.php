@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Nanum+Pen+Script&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
-@vite(['resources/css/app.css', $page === 'home' ? 'resources/js/app.js' : 'resources/js/careers.js'])
+@vite(['resources/css/site.css', $page === 'home' ? 'resources/js/site.js' : 'resources/js/careers.js'])
 {{-- Without JS the reveal animations never fire, so show everything as-is. --}}
 <noscript><style>
 .loader,.cur,.cur-ring{display:none}

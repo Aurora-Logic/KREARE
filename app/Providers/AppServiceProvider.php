@@ -17,6 +17,12 @@ class AppServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
+        // Anything the website shows changed: the static copy on Vercel is now behind.
+        foreach ([\App\Models\PageSection::class, \App\Models\Setting::class, \App\Models\Service::class, \App\Models\Discipline::class, \App\Models\Client::class, \App\Models\TalentPhoto::class, \App\Models\Faq::class, \App\Models\Opening::class] as $model) {
+            $model::saved(fn () => \App\Models\Setting::markChanged());
+            $model::deleted(fn () => \App\Models\Setting::markChanged());
+        }
+
         // Admin-entered copy keeps its line breaks, and nothing else of HTML.
         Blade::directive('br', fn (string $expr) => "<?php echo nl2br(e($expr), false); ?>");
 

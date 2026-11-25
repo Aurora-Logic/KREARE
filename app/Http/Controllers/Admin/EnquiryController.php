@@ -4,56 +4,82 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Enquiry;
-use Illuminate\Http\JsonResponse;
+use App\Traits\Auditable;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
+use Inertia\Inertia;
+use Inertia\Response;
 
+/** Everyone who signed the card, and everyone who applied for a role. */
 class EnquiryController extends Controller
 {
-    public function index(Request $request): JsonResponse
+    use Auditable;
+
+    public function index(Request $request): Response
     {
-        $q = trim((string) $request->query('q'));
-        $status = array_intersect(explode(',', (string) $request->query('status')), array_keys(Enquiry::STATUSES));
-        $kind = in_array($request->query('kind'), ['project', 'career'], true) ? $request->query('kind') : null;
+        $filters = $request->validate([
+            'search' => ['nullable', 'string', 'max:100'],
+            'status' => ['nullable', Rule::in(array_keys(Enquiry::STATUSES))],
+            'kind' => ['nullable', Rule::in(['project', 'career'])],
+        ]);
 
-        $rows = Enquiry::query()
-            ->when($q !== '', function ($query) use ($q) {
-                $like = '%'.str_replace(['%', '_'], ['\%', '\_'], $q).'%';
-                $query->where(fn ($w) => $w->where('name', 'like', $like)->orWhere('email', 'like', $like)->orWhere('message', 'like', $like)->orWhere('role', 'like', $like)
-                    ->orWhere('id', ltrim($q, '#0') === '' ? -1 : (int) ltrim($q, '#0')));
-            })
-            ->when($status, fn ($query) => $query->whereIn('status', $status))
-            ->when($kind, fn ($query) => $query->where('kind', $kind))
-            ->latest()->limit(500)->get();
+        $query = Enquiry::query()->latest();
+        if (filled($filters['search'] ?? null)) {
+            $like = '%'.str_replace(['%', '_'], ['\%', '\_'], $filters['search']).'%';
+            $query->where(fn ($w) => $w->where('name', 'like', $like)->orWhere('email', 'like', $like)
+                ->orWhere('message', 'like', $like)->orWhere('role', 'like', $like));
+        }
+        if (filled($filters['status'] ?? null)) {
+            $query->where('status', $filters['status']);
+        }
+        if (filled($filters['kind'] ?? null)) {
+            $query->where('kind', $filters['kind']);
+        }
 
-        return response()->json(['data' => $rows->map(fn ($e) => self::toApi($e)), 'total' => $rows->count()]);
+        $page = $query->paginate(20)->withQueryString()->through(fn (Enquiry $e) => self::row($e));
+
+        return Inertia::render('Admin/Enquiries/Index', [
+            'enquiries' => $page,
+            'filters' => $filters,
+            'statuses' => Enquiry::STATUSES,
+        ]);
     }
 
-    public function show(Enquiry $enquiry): JsonResponse
+    public function show(Enquiry $enquiry): Response
     {
-        return response()->json(self::toApi($enquiry));
+        return Inertia::render('Admin/Enquiries/Show', [
+            'enquiry' => self::row($enquiry) + [
+                'ip' => $enquiry->ip,
+                'userAgent' => $enquiry->user_agent,
+            ],
+            'statuses' => Enquiry::STATUSES,
+        ]);
     }
 
-    public function update(Request $request, Enquiry $enquiry): JsonResponse
+    public function update(Request $request, Enquiry $enquiry): RedirectResponse
     {
         $data = $request->validate(['status' => ['required', Rule::in(array_keys(Enquiry::STATUSES))]]);
+        $changes = ['status' => [$enquiry->status, $data['status']]];
         $enquiry->update($data);
+        $this->audit('updated', $enquiry, $changes);
 
-        return response()->json(self::toApi($enquiry));
+        return back()->with('success', 'Marked as '.strtolower(Enquiry::STATUSES[$data['status']]).'.');
     }
 
-    public function destroy(Enquiry $enquiry): JsonResponse
+    public function destroy(Enquiry $enquiry): RedirectResponse
     {
         $enquiry->delete();
+        $this->audit('deleted', $enquiry);
 
-        return response()->json(null);
+        return redirect()->route('admin.enquiries.index')->with('success', 'Enquiry deleted.');
     }
 
     /** @return array<string, mixed> */
-    public static function toApi(Enquiry $e): array
+    public static function row(Enquiry $e): array
     {
         return [
-            'id' => (string) $e->id,
+            'id' => $e->id,
             'reference' => $e->reference,
             'name' => $e->name,
             'email' => $e->email,

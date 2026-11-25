@@ -16,7 +16,7 @@ class DatabaseSeeder extends Seeder
         if (filled(env('ADMIN_EMAIL')) && filled(env('ADMIN_PASSWORD'))) {
             User::query()->firstOrCreate(
                 ['email' => env('ADMIN_EMAIL')],
-                ['name' => env('ADMIN_NAME', 'KREARE Admin'), 'password' => env('ADMIN_PASSWORD')],
+                ['name' => env('ADMIN_NAME', 'KREARE Admin'), 'password' => env('ADMIN_PASSWORD'), 'role' => 'super_admin', 'is_active' => true],
             );
         }
     }

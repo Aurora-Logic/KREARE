@@ -12,6 +12,22 @@ use App\Models\Setting;
  */
 final class Site
 {
+    /**
+     * Where a form posts. Served by Laravel it is this app's own route; in
+     * the static export (config site.static) it is the backend's public API.
+     */
+    public static function formUrl(string $form): string
+    {
+        if (config('site.static')) {
+            // No public backend yet: the form says so and offers the email address instead.
+            $backend = config('site.backend_url');
+
+            return $backend ? $backend.($form === 'apply' ? '/api/public/careers/apply' : '/api/public/enquiries') : '';
+        }
+
+        return $form === 'apply' ? route('careers.apply') : route('enquiries.store');
+    }
+
     /** @return array<string, mixed> */
     public static function shared(string $page): array
     {
