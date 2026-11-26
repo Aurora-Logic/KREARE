@@ -94,7 +94,8 @@ const clock=()=>{try{$('#time').textContent=new Date().toLocaleTimeString('en-GB
 clock();setInterval(clock,20000);
 const links=$$('#navl a');
 const navIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('act',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
-links.forEach(a=>{const s=$(a.getAttribute('href'));s&&navIO.observe(s)});
+// Only in-page anchors are watched; Careers is a separate page.
+links.forEach(a=>{const h=a.getAttribute('href');if(!h.startsWith('#'))return;const s=$(h);s&&navIO.observe(s)});
 
 /* ---------- split headings ---------- */
 $$('.split').forEach(el=>{

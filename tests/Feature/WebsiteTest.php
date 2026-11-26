@@ -33,6 +33,18 @@ class WebsiteTest extends TestCase
             ->assertSee('02 × Principles', false);
     }
 
+    public function test_careers_is_in_the_top_menu_until_the_page_is_hidden(): void
+    {
+        $menu = fn (string $html) => \Illuminate\Support\Str::between($html, '<ul id="navl">', '</ul>');
+
+        $this->assertStringContainsString('href="'.url('/careers').'"', $menu($this->get('/')->getContent()));
+        $this->assertStringContainsString('aria-current="page"', $menu($this->get('/careers')->getContent()));
+
+        PageSection::query()->create(['key' => 'careers', 'is_visible' => false]);
+        \Illuminate\Support\Facades\Cache::flush();
+        $this->assertStringNotContainsString('/careers', $menu($this->get('/')->getContent()));
+    }
+
     public function test_an_editor_can_save_a_section_and_the_page_shows_it(): void
     {
         $this->actingAs($this->editor())

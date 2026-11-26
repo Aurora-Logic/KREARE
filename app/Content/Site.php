@@ -45,10 +45,10 @@ final class Site
             "$base#talent" => $show['talent'] ? $h['navTalent'] : null,
             "$base#clients" => $show['clients'] ? $h['navClients'] : null,
             "$base#founder" => $show['founder'] ? $h['navFounder'] : null,
+            url('/careers') => $show['careers'] ? $h['navCareers'] : null,
         ]);
         $extra = array_filter([
             "$base#faq" => $show['faq'] ? $h['navFaq'] : null,
-            url('/careers') => $show['careers'] ? $h['navCareers'] : null,
         ]);
 
         return [

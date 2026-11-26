@@ -63,7 +63,8 @@ body.lock{overflow:auto}
   <a href="{{ $page === 'home' ? '#top' : url('/') }}" class="brand" aria-label="KREARE home"><img src="{{ $logo }}" alt=""><b>KREARE</b></a>
   <ul id="navl">
     @foreach ($nav as $href => $text)
-      <li><a href="{{ $href }}">{{ $text }}</a></li>
+      @php $here = $page === 'careers' && $href === url('/careers'); @endphp
+      <li><a href="{{ $href }}" @class(['act' => $here]) @if ($here) aria-current="page" @endif>{{ $text }}</a></li>
     @endforeach
   </ul>
   <div class="nav-r">

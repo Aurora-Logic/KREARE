@@ -36,7 +36,7 @@ final class Sections
                     self::text('navFounder', 'Menu: Founder', 'Founder', 24),
                     self::text('navFaq', 'Menu: FAQ', 'FAQ', 24, help: 'In the footer only.'),
                     self::text('navContact', 'Menu: Contact', 'Contact', 24, help: 'In the phone menu.'),
-                    self::text('navCareers', 'Menu: Careers', 'Careers', 24, help: 'In the footer and the phone menu, while the careers page is shown.'),
+                    self::text('navCareers', 'Menu: Careers', 'Careers', 24, help: 'In the top menu, the phone menu and the footer, while the careers page is shown.'),
                     self::text('navCta', 'Menu button', "Let's create", 30),
                     self::text('clockCity', 'Clock city', 'Mumbai', 30, help: 'The clock always shows India time.'),
                     self::list('loaderMessages', 'Loading lines', [
