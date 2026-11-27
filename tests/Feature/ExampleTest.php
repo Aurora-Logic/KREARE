@@ -16,6 +16,6 @@ class ExampleTest extends TestCase
         $this->get('/')
             ->assertOk()
             ->assertSee('CREATED BY HUMANS.')
-            ->assertSee('01 × Who we are', false);
+            ->assertSee('<span class="label">Who we are</span>', false);
     }
 }

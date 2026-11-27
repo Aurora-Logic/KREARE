@@ -22,7 +22,6 @@ export default function SectionsIndex({ sections }) {
                 <Card className="divide-y p-0">
                     {sections.map((s) => (
                         <Link key={s.key} href={`/admin/page/${s.key}`} className="flex items-center gap-4 px-4 py-3 hover:bg-muted/50">
-                            <span className="w-12 shrink-0 font-mono text-xs tabular-nums text-muted-foreground">{s.number ?? '—'}</span>
                             <span className="flex min-w-0 flex-1 flex-col">
                                 <span className="truncate text-sm font-medium">{s.label}</span>
                                 <span className="truncate text-xs text-muted-foreground">{s.description}</span>

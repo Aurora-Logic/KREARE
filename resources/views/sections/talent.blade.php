@@ -1,7 +1,7 @@
 <section class="sec bxt on-red" id="talent">
   <div class="meet" data-a="0,0.3,1,0.75" data-b="0.62,0,0.48,1"></div>
   <div class="wrap">
-    <x-eyebrow :num="$n">{{ $x['eyebrow'] }}</x-eyebrow>
+    <x-eyebrow>{{ $x['eyebrow'] }}</x-eyebrow>
     <h2 class="rv">{{ $x['titleLeft'] }} <span class="x">×</span><span class="t">{{ $x['titleRight'] }}</span></h2>
     <p class="intro rv d1">{{ $x['intro'] }}</p>
     @if ($x['note'])<span class="note tl rv d2">@br($x['note'])<x-arrow-down style="width:34px;height:70px;right:-48px;top:18px" /></span>@endif

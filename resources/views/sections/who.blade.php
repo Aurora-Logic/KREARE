@@ -1,6 +1,6 @@
 <section class="sec who on-dark" id="who">
   <div class="wrap">
-    <x-eyebrow :num="$n">{{ $x['eyebrow'] }}</x-eyebrow>
+    <x-eyebrow>{{ $x['eyebrow'] }}</x-eyebrow>
     {{-- The brand name keeps its spaced capitals wherever the editor puts it. --}}
     <h2 class="big" id="mf">{!! preg_replace('/\bKREARE\b/', '<b>KREARE</b>', e($x['headline'])) !!}</h2>
     <div class="who-row">

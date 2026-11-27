@@ -47,7 +47,6 @@ body.lock{overflow:auto}
 @if ($page === 'home')
 <div class="loader" id="loader" aria-hidden="true">
   <div class="lm"><img src="{{ \App\Content\Media::url($s['logo_red']) }}" alt=""></div>
-  <div class="ln">KREARE <span class="ll"><i id="lbar"></i></span> <b id="lnum">0</b></div>
   <div class="lmsg" id="lmsg" data-msgs="{{ json_encode($c['header']['loaderMessages']) }}">{{ $c['header']['loaderMessages'][0] ?? '' }}</div>
 </div>
 @endif
@@ -104,7 +103,7 @@ body.lock{overflow:auto}
   <div class="foot-big">
     @if ($f['note'])<p class="note w rv tl">@br($f['note'])</p>@endif
     <p class="disp rv">{{ $f['statement'] }}<span class="dot">.</span></p>
-    <div class="rv d2 sig-wrap"><span class="sig">{{ $f['signature'] }}</span></div>
+    <div class="rv d2 sig-wrap"><span class="sig note w">{{ $f['signature'] }}</span></div>
   </div>
   <nav class="flinks" aria-label="Footer">
     @foreach ($nav + $navMore as $href => $text)

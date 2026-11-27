@@ -25,12 +25,11 @@ class SectionController extends Controller
     public function index(): Response
     {
         $resolved = PageSection::resolved();
-        $numbers = Sections::numbers(array_map(fn ($s) => $s['visible'], $resolved));
         $rows = PageSection::query()->get()->keyBy('key');
 
         return Inertia::render('Admin/Sections/Index', [
             'sections' => array_values(array_map(
-                fn (string $key) => $this->summary($key, $resolved[$key]['visible'], $numbers, $rows[$key] ?? null),
+                fn (string $key) => $this->summary($key, $resolved[$key]['visible'], $rows[$key] ?? null),
                 array_keys(Sections::all()),
             )),
         ]);
@@ -40,10 +39,9 @@ class SectionController extends Controller
     {
         $section = Sections::get($key) ?? abort(404, 'There is no such section.');
         $resolved = PageSection::resolved();
-        $numbers = Sections::numbers(array_map(fn ($s) => $s['visible'], $resolved));
 
         return Inertia::render('Admin/Sections/Edit', [
-            'section' => $this->summary($key, $resolved[$key]['visible'], $numbers, PageSection::query()->find($key)) + [
+            'section' => $this->summary($key, $resolved[$key]['visible'], PageSection::query()->find($key)) + [
                 'fields' => array_map(fn ($f) => Arr::except($f, ['default']), $section['fields']),
                 'content' => $resolved[$key]['content'],
                 'defaults' => Sections::defaults($key),
@@ -90,23 +88,14 @@ class SectionController extends Controller
     }
 
     /** @return array<string, mixed> */
-    private function summary(string $key, bool $visible, array $numbers, ?PageSection $row): array
+    private function summary(string $key, bool $visible, ?PageSection $row): array
     {
         $section = Sections::get($key);
-        $number = null;
-        if (isset($numbers[$key])) {
-            $number = sprintf('%02d', $numbers[$key]);
-            if ($section['numbers'] > 1) {
-                $number .= '–'.sprintf('%02d', $numbers[$key] + $section['numbers'] - 1);
-            }
-        }
-
         return [
             'key' => $key,
             'label' => $section['label'],
             'description' => $section['description'],
             'href' => ($section['page'] ?? 'home') === 'careers' ? '/careers' : ($section['anchor'] ? '/#'.$section['anchor'] : '/'),
-            'number' => $number,
             'visible' => $visible,
             'hideable' => $section['hideable'],
             'updatedAt' => $row?->updated_at?->toIso8601String(),

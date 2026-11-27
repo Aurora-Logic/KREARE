@@ -50,7 +50,6 @@ export default function SectionEdit({ section }) {
                 <div className="min-w-0 space-y-1">
                     <div className="flex flex-wrap items-center gap-2">
                         <h1 className="text-xl font-semibold tracking-tight">{section.label}</h1>
-                        {section.number && <Badge variant="outline" className="font-mono">No. {section.number}</Badge>}
                         {!section.visible && <Badge variant="secondary">Hidden</Badge>}
                     </div>
                     <p className="text-sm text-muted-foreground">

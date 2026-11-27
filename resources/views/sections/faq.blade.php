@@ -1,7 +1,7 @@
 <section class="sec on-white" id="faq">
   <div class="wrap">
     <div class="head">
-      <div><x-eyebrow :num="$n">{{ $x['eyebrow'] }}</x-eyebrow><h2 class="h1 title split">{{ $x['title'] }}</h2></div>
+      <div><x-eyebrow>{{ $x['eyebrow'] }}</x-eyebrow><h2 class="h1 title split">{{ $x['title'] }}</h2></div>
       @if ($x['note'])<span class="note tr rv d2">@br($x['note'])</span>@endif
     </div>
     <ul class="faq" id="faqL">

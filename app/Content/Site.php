@@ -55,7 +55,6 @@ final class Site
             'page' => $page,
             'c' => $c,
             'show' => $show,
-            'num' => Sections::numbers($show),
             'nav' => $nav,
             'navMore' => $extra,
             'contactHref' => "$base#contact",

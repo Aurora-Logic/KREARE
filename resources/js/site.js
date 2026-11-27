@@ -34,7 +34,7 @@ function draw(now){
       if(p.skip){pen=false;continue}
       if(!pen){cx.moveTo(x,y);pen=true}else cx.lineTo(x,y);
     }
-    cx.strokeStyle=`rgba(255,255,255,${Math.min(.85,.12+.05*Math.sin(t*.8+rg.i*.25)+lit*.6)})`;
+    cx.strokeStyle=`rgba(255,255,255,${Math.min(.5,.06+.025*Math.sin(t*.8+rg.i*.25)+lit*.35)})`;
     cx.lineWidth=lit>.05?1.4:1;cx.stroke();
   }
   if(heroOn&&(!reduce||t<3))requestAnimationFrame(draw);else running=false;
@@ -63,12 +63,11 @@ function buildMeet(){$$('.meet').forEach(m=>{
 buildMeet();
 
 /* ---------- loader ---------- */
-{const L=$('#loader'),n=$('#lnum'),bar=$('#lbar');let v=0,done=false,loaded=false,c=0;const s=performance.now();
+{const L=$('#loader');let v=0,done=false,loaded=false,c=0;const s=performance.now();
  const imgs=$$('img:not([loading=lazy])');const mark=()=>{if(++c>=imgs.length)loaded=true};imgs.forEach(i=>i.complete?mark():(i.addEventListener('load',mark),i.addEventListener('error',mark)));
  setTimeout(()=>loaded=true,3500);
  const lm=$('#lmsg');const msgs=JSON.parse(lm.dataset.msgs||'[]');if(!msgs.length)msgs.push('');
  (function f(now){const el=now-s;lm.textContent=msgs[Math.min(msgs.length-1,Math.floor(v/100*(msgs.length-1)+.0001))];const target=loaded?Math.min(100,el/22):Math.min(90,el/22);v+=(target-v)*.08;if(el>2200&&loaded&&v>99.2)v=100;
-   n.textContent=Math.round(v);bar.style.transform=`scaleX(${v/100})`;
    if(v>=100&&!done){done=true;setTimeout(()=>{L.classList.add('out');document.body.classList.remove('lock');document.body.classList.add('ready');t0=performance.now();setTimeout(()=>$('#scrawl').classList.add('in'),3200);startFP();setTimeout(()=>L.remove(),1200)},150)}
    else if(!done)requestAnimationFrame(f)})(s);
 }

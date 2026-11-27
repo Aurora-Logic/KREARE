@@ -8,11 +8,11 @@
   <div class="wrap">
     <div class="cta-grid">
       <div>
-        <x-eyebrow :num="$n">{{ $x['eyebrow'] }}</x-eyebrow>
+        <x-eyebrow>{{ $x['eyebrow'] }}</x-eyebrow>
         <h2 class="rv">{{ $x['titleLead'] }} <span class="x">×</span><br><span class="rot" id="rot2" data-words="{{ json_encode($x['rotatorWords']) }}"><b>{{ $x['rotatorWords'][0] ?? '' }}</b></span></h2>
         <p class="sub-h rv">{{ $x['subtitle'] }}</p>
         <p class="lead rv d1">{{ $x['lead'] }}</p>
-        @if ($x['note'])<span class="note tr rv d2 pad-arrow">@br($x['note'])<svg class="dd" style="width:100px;height:50px;right:-124px;top:8px" viewBox="0 0 120 60" aria-hidden="true"><path pathLength="1" d="M5 8 C 40 2, 82 18, 106 48"/><path pathLength="1" d="M90 44 L106 48 L103 32"/></svg></span>@endif
+        @if ($x['note'])<span class="note tr rv d2 pad-arrow">@br($x['note'])<svg class="dd" style="width:120px;height:60px;left:calc(100% + 18px);top:-30px" viewBox="0 0 120 60" aria-hidden="true"><path pathLength="1" d="M4 54 C 40 54, 82 40, 112 10"/><path pathLength="1" d="M96 8 L112 10 L110 26"/></svg></span>@endif
       </div>
       <div @class(['pad', 'rv', 'd1', 'signed' => $formOpen, 'sent' => $formOpen, 'thanked' => $sent]) id="pad">
         <x-stamp href="#top" label="Back to top" :text="$c['hero']['stamp']" :logo="$logo" filled />

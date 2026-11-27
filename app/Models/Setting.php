@@ -28,7 +28,7 @@ class Setting extends Model
         'address' => '401, Crescent Tower, Off New Link Road, Veera Desai Industrial Estate, Andheri West, Mumbai 400102',
         // search and sharing
         'seo_title' => 'KREARE — CREATED BY HUMANS.',
-        'seo_description' => 'KREARE brings brands, artists and creative possibilities together. A premium 360° media and marketing agency in Mumbai. Content · Branding · Production.',
+        'seo_description' => 'KREARE brings brands, artists and creative possibilities together. A premium 360° media and marketing agency in Bharat. Content · Branding · Production.',
         'share_title' => 'KREARE — CREATED BY HUMANS.',
         'share_description' => 'Not a conventional agency. Content · Branding · Production.',
         'share_image' => 'img/og.jpg',

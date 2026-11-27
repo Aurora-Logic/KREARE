@@ -18,7 +18,7 @@ namespace App\Content;
  */
 final class Sections
 {
-    /** @return array<string, array{label: string, description: string, anchor: ?string, numbers: int, hideable: bool, fields: list<array<string, mixed>>}> */
+    /** @return array<string, array{label: string, description: string, anchor: ?string, hideable: bool, fields: list<array<string, mixed>>}> */
     public static function all(): array
     {
         return [
@@ -26,7 +26,6 @@ final class Sections
                 'label' => 'Header and loader',
                 'description' => 'The menu, the clock and the lines shown while the page loads.',
                 'anchor' => null,
-                'numbers' => 0,
                 'hideable' => false,
                 'fields' => [
                     self::text('navStudio', 'Menu: Studio', 'Studio', 24),
@@ -38,7 +37,7 @@ final class Sections
                     self::text('navContact', 'Menu: Contact', 'Contact', 24, help: 'In the phone menu.'),
                     self::text('navCareers', 'Menu: Careers', 'Careers', 24, help: 'In the top menu, the phone menu and the footer, while the careers page is shown.'),
                     self::text('navCta', 'Menu button', "Let's create", 30),
-                    self::text('clockCity', 'Clock city', 'Mumbai', 30, help: 'The clock always shows India time.'),
+                    self::text('clockCity', 'Clock city', 'Bharat', 30, help: 'The clock always shows India time.'),
                     self::list('loaderMessages', 'Loading lines', [
                         'sharpening pencils…', 'warming up the chai…', 'arguing about kerning…',
                         'hiding the stock photos…', 'one more idea…', 'okay. ready.',
@@ -49,7 +48,6 @@ final class Sections
                 'label' => 'Hero',
                 'description' => 'The first screen, over the fingerprint.',
                 'anchor' => 'top',
-                'numbers' => 0,
                 'hideable' => false,
                 'fields' => [
                     self::text('title', 'Headline', 'CREATED BY HUMANS.', 40, help: 'Each word rises in on its own.'),
@@ -63,7 +61,6 @@ final class Sections
                 'label' => 'Who we are',
                 'description' => 'The manifesto and the four numbers under it.',
                 'anchor' => 'who',
-                'numbers' => 1,
                 'hideable' => true,
                 'fields' => [
                     self::text('eyebrow', 'Label', 'Who we are', 40),
@@ -84,7 +81,6 @@ final class Sections
                 'label' => 'Positioning',
                 'description' => '“Not a conventional agency.” and its three points.',
                 'anchor' => null,
-                'numbers' => 1,
                 'hideable' => true,
                 'fields' => [
                     self::text('eyebrow', 'Label', 'Positioning', 40),
@@ -101,7 +97,6 @@ final class Sections
                 'label' => 'Principles',
                 'description' => 'The red “Why KREARE” cards.',
                 'anchor' => null,
-                'numbers' => 1,
                 'hideable' => true,
                 'fields' => [
                     self::text('eyebrow', 'Label', 'Principles', 40),
@@ -124,7 +119,6 @@ final class Sections
                 'label' => 'Services',
                 'description' => 'The heading over the services list. The services themselves are under Services.',
                 'anchor' => 'services',
-                'numbers' => 1,
                 'hideable' => true,
                 'fields' => [
                     self::text('eyebrow', 'Label', 'Services', 40),
@@ -141,7 +135,6 @@ final class Sections
                 'label' => 'Disciplines',
                 'description' => 'The heading over the disciplines. The disciplines themselves are under Disciplines.',
                 'anchor' => null,
-                'numbers' => 1,
                 'hideable' => true,
                 'fields' => [
                     self::text('eyebrow', 'Label', 'Disciplines', 40),
@@ -153,7 +146,6 @@ final class Sections
                 'label' => 'Talent',
                 'description' => 'The red section with the drifting photos, and the ticker under it. The photos are under Talent photos.',
                 'anchor' => 'talent',
-                'numbers' => 1,
                 'hideable' => true,
                 'fields' => [
                     self::text('eyebrow', 'Label', 'Talent', 40),
@@ -172,20 +164,18 @@ final class Sections
                 'label' => 'Clients',
                 'description' => 'The heading over the logo grid. The logos are under Clients.',
                 'anchor' => 'clients',
-                'numbers' => 1,
                 'hideable' => true,
                 'fields' => [
                     self::text('eyebrow', 'Label', 'Clients', 40),
                     self::text('title', 'Heading', "Brands we've worked with.", 60),
                     self::textarea('intro', 'Introduction', 'Beauty, eyewear, fine jewellery and lifestyle names that trust us with how they meet the world.', 200),
-                    self::text('more', 'Link under the logos', 'your logo here next? →', 40, required: false),
+                    self::text('more', 'Link under the logos', 'your logo here next?', 40, required: false, help: 'A hand-drawn arrow follows it.'),
                 ],
             ],
             'vision' => [
                 'label' => 'Vision and mission',
                 'description' => 'Two statements side by side; each takes a number.',
                 'anchor' => null,
-                'numbers' => 2,
                 'hideable' => true,
                 'fields' => [
                     self::text('visionEyebrow', 'Vision label', 'Vision', 30),
@@ -200,7 +190,6 @@ final class Sections
                 'label' => 'Founder',
                 'description' => 'Photo, story and signature.',
                 'anchor' => 'founder',
-                'numbers' => 1,
                 'hideable' => true,
                 'fields' => [
                     self::text('eyebrow', 'Label', 'Founder', 40),
@@ -209,7 +198,7 @@ final class Sections
                     self::text('photoAlt', 'Photo description', 'Suriya, founder of KREARE', 120, help: 'Read aloud by screen readers.'),
                     self::textarea('photoNote', 'Handwritten note on the photo', "the human\nbehind it all", 60, required: false),
                     self::textarea('bio', 'Story', 'Suriya is curious by instinct. Whenever a new product appears, she is already picturing how it should meet the world: the story, the look, the moment. KREARE is that instinct turned into a studio, with her eye on every stage from first idea to final cut.', 700),
-                    self::textarea('quote', 'Quote', 'Every time something new comes out, I picture how it should meet the world.', 200, help: 'Without quotation marks; they are added.'),
+                    self::textarea('quote', 'Quote', 'Where curiosity gets a little carried away, and the impossible starts looking interesting.', 200, help: 'Without quotation marks; they are added.'),
                     self::text('cite', 'Under the quote', 'Founder, KREARE', 60),
                 ],
             ],
@@ -217,7 +206,6 @@ final class Sections
                 'label' => 'How we talk',
                 'description' => 'The traits and the “we say / we don’t say” pairs.',
                 'anchor' => null,
-                'numbers' => 1,
                 'hideable' => true,
                 'fields' => [
                     self::text('eyebrow', 'Label', 'How we talk', 40),
@@ -236,7 +224,6 @@ final class Sections
                 'label' => 'FAQ',
                 'description' => 'The heading over the questions. The questions themselves are under FAQ.',
                 'anchor' => 'faq',
-                'numbers' => 1,
                 'hideable' => true,
                 'fields' => [
                     self::text('eyebrow', 'Label', 'Honest answers', 40),
@@ -248,7 +235,6 @@ final class Sections
                 'label' => 'Contact',
                 'description' => 'The signature card and its words. Phone, email and address are in Settings.',
                 'anchor' => 'contact',
-                'numbers' => 1,
                 'hideable' => false,
                 'fields' => [
                     self::text('eyebrow', 'Label', 'Contact', 40),
@@ -268,7 +254,6 @@ final class Sections
                 'label' => 'Careers page',
                 'description' => 'The page at /careers. The roles themselves are under Careers. Hiding this takes the whole page down.',
                 'anchor' => null,
-                'numbers' => 0,
                 'hideable' => true,
                 'page' => 'careers',
                 'fields' => [
@@ -294,45 +279,23 @@ final class Sections
                     self::text('thanksTitle', 'After applying: heading', 'Got it. Thank you.', 40),
                     self::textarea('thanksBody', 'After applying: line', 'A human will read this. We reply to everyone, even when it is a no.', 200),
                     self::text('seoTitle', 'Browser tab and search title', 'Careers — KREARE', 70),
-                    self::textarea('seoDescription', 'Search description', 'Join KREARE, a 360° creative studio in Mumbai: content, branding and production, made by people.', 200),
+                    self::textarea('seoDescription', 'Search description', 'Join KREARE, a 360° creative studio in Bharat: content, branding and production, made by people.', 200),
                 ],
             ],
             'footer' => [
                 'label' => 'Footer',
                 'description' => 'The last screen.',
                 'anchor' => null,
-                'numbers' => 0,
                 'hideable' => false,
                 'fields' => [
                     self::textarea('note', 'Handwritten note', "you scrolled all the way down. that's commitment.\nwe like that in a partner.", 140, required: false),
                     self::text('statement', 'Statement', 'Now, go create', 40, help: 'A red full stop is added.'),
                     self::text('signature', 'Signature', '— the humans at KREARE', 60),
                     self::text('tagline', 'Footer line', 'CREATED BY HUMANS.', 40),
-                    self::text('copyright', 'After the year', 'KREARE · Mumbai', 40, help: '“© 2026” is added before it.'),
+                    self::text('copyright', 'After the year', 'KREARE · Bharat', 40, help: '“© 2026” is added before it.'),
                 ],
             ],
         ];
-    }
-
-    /**
-     * The first number each shown section takes. Hidden sections take none,
-     * so the page never skips from 03 to 05.
-     *
-     * @param  array<string, bool>  $visible
-     * @return array<string, int>
-     */
-    public static function numbers(array $visible): array
-    {
-        $out = [];
-        $next = 1;
-        foreach (self::all() as $key => $section) {
-            if ($section['numbers'] > 0 && ($visible[$key] ?? true)) {
-                $out[$key] = $next;
-                $next += $section['numbers'];
-            }
-        }
-
-        return $out;
     }
 
     /** @return array<string, mixed>|null */

@@ -1,6 +1,6 @@
 <section class="sec on-white">
   <div class="wrap">
-    <x-eyebrow :num="$n">{{ $x['eyebrow'] }}</x-eyebrow>
+    <x-eyebrow>{{ $x['eyebrow'] }}</x-eyebrow>
     <h2 class="traits rv"><x-joined :words="$x['traits']" /></h2>
     @if ($x['note'])<div class="traits-note"><span class="note tr rv">{{ $x['note'] }}</span></div>@endif
     <div class="voice-grid">

@@ -24,13 +24,13 @@ class WebsiteTest extends TestCase
         return User::factory()->create(['role' => 'editor', 'is_active' => true]);
     }
 
-    public function test_hiding_a_section_takes_it_off_the_page_and_closes_the_numbering(): void
+    public function test_hiding_a_section_takes_it_off_the_page(): void
     {
         PageSection::query()->create(['key' => 'positioning', 'is_visible' => false]);
 
         $this->get('/')
             ->assertDontSee('class="sec pos', false)
-            ->assertSee('02 × Principles', false);
+            ->assertSee('<span class="label">Principles</span>', false);
     }
 
     public function test_careers_is_in_the_top_menu_until_the_page_is_hidden(): void
